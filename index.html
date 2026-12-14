@@ -11,10 +11,9 @@
   <!-- 分享網址時的預覽（LINE、Facebook、Slack、Discord…） -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:url" content="https://b09901017.github.io/2027-h1-business-and-hackathon-calendar/" />
   <meta property="og:title" content="2026–2027 競賽與計畫月曆" />
   <meta property="og:description" content="台灣與國際的商業競賽、黑客松、新創補助和線上開發賽。點日期，就看得到截止日、獎金和官網。" />
-  <meta property="og:image" content="https://b09901017.github.io/2027-h1-business-and-hackathon-calendar/og-image.png" />
+  <meta property="og:image" content="https://b09901017.github.io/2027-h1-business-and-hackathon-calendar/og-image.png?v=2" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -27,20 +26,26 @@
     :root {
       --bg: #F6F5F0;
       --surface: #FFFFFF;
-      --tint: #F6F5F0;
-      --line: #E5E2D9;
+      --soft: #FAF9F5;
+      --track: #ECEAE2;
+      --line: #E8E5DC;
+      --hair: #F2EFE8;
       --ink: #1D2126;
-      --muted: #646972;
-      --faint: #A3A7AF;
+      --sub: #5B6068;
+      --muted: #6C717A;
+      --light: #7D828C;
+      --faint: #B2B6BE;
       --sage: #266050;
       --sage-deep: #1E4F41;
       --sage-bg: #E8F3EF;
-      --coral: #B4472A;
+      --coral: #BE4F2E;
       --coral-bg: #FDECE6;
       --slate: #395B82;
       --amber: #C48A2B;
       --gray: #7A808A;
       --past: #C9C5B9;
+      --lift: 0 2px 12px -6px rgba(29, 33, 38, 0.06);
+      --thumb: 0 1px 2px rgba(29, 33, 38, 0.08);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -48,10 +53,11 @@
       background: var(--bg);
       color: var(--ink);
       color-scheme: light;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      /* 用系統介面字型：Windows 是微軟正黑體 UI，iPhone／Mac 是蘋方 */
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
       font-variant-numeric: tabular-nums;
-      line-height: 1.5;
-      text-autospace: normal;
+      line-height: 1.45;
       -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
@@ -60,219 +66,261 @@
     h1, h2, h3, p, ol { margin: 0; padding: 0; font: inherit; }
     button, input { font: inherit; color: inherit; }
     button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
-    button:active:not(:disabled) { transform: scale(0.97); }
     [hidden] { display: none !important; }
     :focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
-    .nowrap { white-space: nowrap; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; margin: -1px;
       overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--c); display: inline-block; }
 
     .page {
-      max-width: 1120px;
+      max-width: 1152px;
       margin: 0 auto;
-      padding: max(12px, env(safe-area-inset-top)) 16px 48px;
+      padding: max(20px, env(safe-area-inset-top)) 16px 64px;
     }
 
     /* 最上面一排：月份＋篩選 */
-    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 8px; }
-    .month-nav { display: flex; align-items: center; gap: 2px; margin-left: -10px; }
-    .month-nav h2, .list-title { font-size: 20px; font-weight: 650; white-space: nowrap; }
-    .month-nav h2 { min-width: 7.4em; text-align: center; }
-    .arrow { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); }
-    .arrow:disabled { color: var(--past); cursor: default; }
-    .arrow svg, .filter-btn svg, .search svg { display: block; }
-
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; margin-bottom: 16px; }
+    .month-nav { display: flex; align-items: center; gap: 12px; }
+    .month-nav h2, .list-title { font-size: 20px; font-weight: 600; white-space: nowrap; line-height: 1.4; }
+    .month-nav h2 { min-width: 6.6em; text-align: center; }
+    .arrow, .filter-btn {
+      position: relative; background: var(--surface); border: 1px solid var(--line); color: var(--sub);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .arrow { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; }
+    .arrow::after, .filter-btn::after { content: ""; position: absolute; inset: -6px; } /* 手指好按的範圍 */
+    .arrow:disabled { opacity: 0.4; cursor: default; }
     .filter-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      min-height: 44px; padding: 0 16px;
-      border: 1px solid var(--line); border-radius: 12px;
-      background: var(--surface); font-size: 15px; font-weight: 600; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 36px; padding: 0 14px; border-radius: 12px; font-size: 13px; font-weight: 500; white-space: nowrap;
     }
     .filter-btn[aria-expanded="true"] { border-color: var(--sage); color: var(--sage); }
 
     /* 篩選面板 */
-    .panel {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 16px; margin-bottom: 12px;
-      animation: open 0.22s var(--ease);
-    }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--lift); min-width: 0; }
+    .panel { padding: 16px; margin-bottom: 16px; animation: open 0.22s var(--ease); }
     @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
     .search { position: relative; }
-    .search svg { position: absolute; left: 14px; top: 50%; margin-top: -9px; color: var(--muted); pointer-events: none; }
+    .search svg { position: absolute; left: 13px; top: 50%; margin-top: -7px; color: var(--light); pointer-events: none; }
     .search input {
-      width: 100%; height: 48px; padding: 0 14px 0 42px;
-      font-size: 16px; background: var(--tint); border: 1px solid transparent; border-radius: 12px;
-      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 42px; padding: 0 12px 0 36px; font-size: 16px;
+      background: var(--soft); border: 1px solid var(--line); border-radius: 12px;
+      -webkit-appearance: none; appearance: none; transition: border-color 0.15s ease;
     }
-    .search input::placeholder { color: var(--muted); opacity: 1; }
-    .search input:focus { outline: none; border-color: var(--sage); background: var(--surface); }
-    .field { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 16px; }
-    .field-name { font-size: 13px; color: var(--muted); }
-    .options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .search input::placeholder { color: var(--light); opacity: 1; font-size: 14px; }
+    .search input:focus { outline: none; border-color: var(--sage); }
+    .field { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 16px; }
+    .field-name { font-size: 12px; color: var(--light); }
+    .options { display: flex; flex-wrap: wrap; gap: 7px; }
     .opt {
-      min-height: 44px; padding: 0 14px; border-radius: 12px;
-      border: 1px solid var(--line); background: var(--surface);
-      font-size: 15px; white-space: nowrap;
+      height: 34px; padding: 0 13px; border-radius: 17px; font-size: 13px; font-weight: 500; white-space: nowrap;
+      background: var(--surface); border: 1px solid var(--line); color: var(--sub);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .opt span { color: var(--muted); font-size: 13px; margin-left: 3px; }
-    .opt[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: #fff; font-weight: 600; }
-    .opt[aria-pressed="true"] span { color: #D5E6E0; }
+    .opt span { opacity: 0.65; margin-left: 2px; font-weight: 400; }
+    .opt[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--track); justify-self: start; }
+    .seg button {
+      height: 32px; padding: 0 16px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .seg button span { margin-left: 5px; padding: 1px 6px; border-radius: 6px; font-size: 12px; background: #E2DFD5; color: var(--sub); }
+    .seg [aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--thumb); }
+    .seg [aria-pressed="true"] span { background: var(--sage-bg); color: var(--sage); }
+    .seg.small { background: #F3F1EB; border-radius: 9px; padding: 2px; }
+    .seg.small button { position: relative; height: 26px; padding: 0 11px; border-radius: 7px; font-size: 12px; }
+    .seg.small button::after { content: ""; position: absolute; inset: -9px 0; }
     .panel-foot { display: flex; gap: 8px; margin-top: 20px; }
-    .btn-main, .btn-quiet { min-height: 48px; border-radius: 12px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+    .btn-main, .btn-quiet { height: 42px; border-radius: 12px; font-weight: 500; white-space: nowrap; transition: background-color 0.15s ease; }
     .btn-main { flex: 1; background: var(--sage); color: #fff; padding: 0 20px; }
-    .btn-quiet { color: var(--muted); padding: 0 16px; }
+    .btn-quiet { color: var(--muted); padding: 0 14px; font-size: 13px; }
     .btn-quiet:disabled { color: var(--faint); cursor: default; }
 
     /* 正在用的條件：收起面板後還看得到，點一下拿掉 */
-    .active { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .active { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
     .active button {
-      min-height: 36px; padding: 0 12px; border-radius: 10px; max-width: 100%;
-      background: var(--sage-bg); color: var(--sage); font-size: 14px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 8px;
+      height: 32px; padding: 0 12px; border-radius: 16px; max-width: 100%;
+      background: var(--sage-bg); color: var(--sage); font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 7px;
     }
     .active button b { font-weight: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .active button span { font-size: 11px; opacity: 0.7; }
 
     /* 月曆 */
-    .cal-layout { display: grid; gap: 12px; align-items: start; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
-    .cal { padding: 10px 8px 12px; touch-action: pan-y; }
+    .cal-layout { display: grid; gap: 16px; align-items: start; }
+    .cal { padding: 14px 12px 12px; touch-action: pan-y; }
     .seven { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-    .week { text-align: center; font-size: 13px; color: var(--muted); padding-bottom: 6px; }
+    .week { text-align: center; font-size: 12px; color: var(--light); padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
     .day {
-      height: 50px; border-radius: 12px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 3px; width: 100%;
-      font-size: 15px; color: var(--faint);
+      height: 54px; width: 100%; border-radius: 12px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; font-size: 13px; color: var(--faint);
+      transition: background-color 0.14s ease;
     }
-    button.day { background: var(--tint); color: var(--ink); font-weight: 650; }
-    .day i { font-style: normal; display: grid; place-items: center; min-width: 26px; height: 24px; border-radius: 12px; }
-    .day.today i { box-shadow: inset 0 0 0 1.5px var(--sage); color: var(--sage); font-weight: 650; }
-    .day[aria-pressed="true"] { background: var(--sage); color: #fff; }
-    .day[aria-pressed="true"] i { box-shadow: none; color: #fff; }
-    .day[aria-pressed="true"] .dot { box-shadow: 0 0 0 1.5px #fff; }
-    .dots { display: flex; align-items: center; gap: 4px; height: 8px; font-size: 11px; line-height: 1; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--c); display: inline-block; }
-    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 10px 0 12px; font-size: 13px; color: var(--muted); }
+    button.day { color: var(--ink); font-weight: 600; }
+    .day i { font-style: normal; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
+    .day.today i { box-shadow: inset 0 0 0 1px var(--sage); color: var(--sage); font-weight: 600; }
+    .day[aria-pressed="true"] { background: #EEF5F2; }
+    .day[aria-pressed="true"] i { background: var(--sage); color: #fff; }
+    .dots { display: flex; align-items: center; gap: 4px; height: 8px; font-size: 10px; line-height: 1; color: var(--light); }
+    .dots .dot { width: 6px; height: 6px; }
+    .legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; padding: 10px 2px 12px; font-size: 12px; color: var(--light); }
     .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .months { border-top: 1px solid var(--line); padding-top: 10px; }
+    .months { border-top: 1px solid var(--hair); padding-top: 12px; }
     .months button {
-      height: 48px; border-radius: 12px; font-size: 14px; white-space: nowrap;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25;
+      height: 44px; border-radius: 10px; font-size: 12px; font-weight: 500; color: var(--sub); white-space: nowrap;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.35;
+      transition: background-color 0.15s ease;
     }
-    .months small { font-size: 12px; color: var(--muted); }
-    .months [aria-current] { background: var(--sage-bg); color: var(--sage); font-weight: 650; }
-    .months [aria-current] small { color: inherit; }
+    .months small { font-size: 12px; color: var(--sage); }
+    .months .zero small { color: var(--faint); }
+    .months [aria-current] { background: var(--sage); color: #fff; }
+    .months [aria-current] small { color: #CFE3DB; }
 
-    /* 賽事清單（月曆旁邊、清單檢視共用） */
-    .side { padding: 14px 14px 6px; }
-    .side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; padding-bottom: 6px; }
-    .side-head h3, .group h3 { font-size: 16px; font-weight: 650; }
-    .side-head h3 span, .group h3 span { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; white-space: nowrap; }
-    .link { color: var(--sage); font-size: 14px; font-weight: 600; min-height: 44px; margin: -6px 0; padding: 0 4px; white-space: nowrap; }
-    .row { display: grid; grid-template-columns: 42px minmax(0, 1fr) 44px; align-items: start; border-top: 1px solid var(--line); }
-    .row.no-date { grid-template-columns: minmax(0, 1fr) 44px; }
-    .row.same { border-top-color: transparent; }
-    .when { padding-top: 11px; line-height: 1.2; }
-    .when b { display: block; font-size: 19px; font-weight: 650; }
-    .when small { font-size: 12px; color: var(--muted); }
-    .open { text-align: left; padding: 11px 6px 12px 0; min-width: 0; width: 100%; border-radius: 8px; }
-    .open:active:not(:disabled) { transform: none; opacity: 0.6; }
-    .t { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
-    .t .dot { margin-right: 7px; vertical-align: 2px; }
-    .m { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 2px; font-size: 14px; color: var(--muted); }
-    .m .prize { color: var(--sage); font-weight: 600; }
-    .m .left { white-space: nowrap; }
-    .m .soon { color: var(--coral); font-weight: 600; }
-    .row.past .t { color: var(--muted); font-weight: 400; }
-    .star { width: 44px; height: 48px; margin-right: -12px; justify-self: end; display: grid; place-items: center; color: var(--faint); }
+    /* 月曆旁邊：當日／本月 */
+    .side { padding: 16px; }
+    .side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--hair); }
+    .side-head h3 { font-weight: 600; font-size: 15px; white-space: nowrap; }
+    .side-head h3 span { font-weight: 400; color: var(--light); font-size: 12px; margin-left: 8px; }
+    .side-head h3 .soon { color: var(--coral); font-weight: 500; }
+    .side-list { display: grid; gap: 8px; }
+    .item {
+      width: 100%; text-align: left; display: flex; align-items: center; gap: 11px;
+      padding: 12px; border-radius: 12px; background: var(--soft); border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .item .date { width: 34px; flex: none; font-size: 12px; font-weight: 500; color: var(--light); }
+    .item .body { flex: 1; min-width: 0; }
+    .item .t { display: block; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+    .item .m { display: flex; justify-content: space-between; gap: 10px; margin-top: 2px; font-size: 12px; color: var(--light); }
+    .item .m span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item .prize { color: var(--sage); font-weight: 500; white-space: nowrap; }
+    .item .go-in { color: var(--faint); font-size: 12px; }
+    .item .saved { color: var(--amber); margin-right: 4px; }
+    .item.past .t { color: var(--light); font-weight: 400; }
+    .none { padding: 44px 0; text-align: center; color: var(--light); font-size: 13px; }
+
+    /* 區塊標題：小字＋細線＋數量 */
+    .rule { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 12px; color: var(--light); }
+    .rule h3 { font-weight: 600; color: var(--muted); }
+    .rule::after { content: ""; order: 1; height: 1px; flex: 1; background: #E6E3DA; }
+    .rule span { order: 2; }
+    .undated { margin-top: 24px; }
+    .undated .options button {
+      padding: 7px 13px; border-radius: 12px; font-size: 13px; text-align: left; line-height: 1.45;
+      background: var(--surface); border: 1px solid var(--line); transition: border-color 0.15s ease;
+    }
+    .undated .options span { color: var(--light); font-size: 12px; margin-left: 5px; }
+
+    /* 清單檢視 */
+    .group { margin-bottom: 30px; }
+    .tiles { display: grid; gap: 14px; }
+    .tile { position: relative; padding: 16px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+    .tile-top { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--light); min-height: 24px; padding-right: 32px; }
+    .pill { padding: 3px 8px; border-radius: 6px; font-weight: 600; background: var(--sage-bg); color: var(--sage); white-space: nowrap; }
+    .pill.soon { background: var(--coral-bg); color: var(--coral); }
+    .pill.plain { background: #F3F2EE; color: var(--muted); font-weight: 500; }
+    .tile-top .soon-text { color: var(--coral); font-weight: 500; }
+    .tile-main { flex: 1; text-align: left; display: block; width: 100%; }
+    .tile-main::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+    .tile-main b { display: block; font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+    .tile-main span { display: block; font-size: 12px; color: var(--light); margin-top: 3px; }
+    .tile-foot { display: flex; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 12px; color: var(--sub); }
+    .tile-foot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tile-foot .prize { color: var(--sage); font-weight: 500; flex: none; max-width: 65%; }
+    .tile.past .tile-main b { color: var(--light); }
+    .star { width: 44px; height: 44px; display: grid; place-items: center; color: #C6C2B8; transition: color 0.14s ease; }
+    .tile .star { position: absolute; z-index: 1; right: 4px; top: 6px; }
+    .star svg { fill: none; width: 17px; height: 17px; }
     .star[aria-pressed="true"] { color: var(--amber); }
-    .star svg { fill: none; }
     .star[aria-pressed="true"] svg { fill: currentColor; }
-    .none { padding: 28px 0 34px; text-align: center; color: var(--muted); font-size: 15px; }
 
-    .undated { margin-top: 12px; padding: 14px; }
-    .undated h3 { font-size: 16px; font-weight: 650; margin-bottom: 10px; }
-    .undated h3 span { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
-    .undated .options button { text-align: left; white-space: normal; padding: 9px 14px; line-height: 1.4; }
-
-    .group { padding: 14px 14px 6px; margin-bottom: 12px; }
-    .group h3 { padding-bottom: 10px; }
-    .empty { text-align: center; padding: 56px 16px; color: var(--muted); }
+    .empty { text-align: center; padding: 64px 16px; color: var(--muted); }
     .empty .btn-main { flex: none; margin-top: 14px; }
 
     /* 單項時間軸 */
     dialog {
-      border: 0; padding: 0; width: 100%; max-width: 460px; max-height: min(88dvh, 720px);
-      background: var(--surface); color: var(--ink); border-radius: 20px;
+      border: 1px solid var(--line); padding: 0; width: 100%; max-width: 448px; max-height: min(88dvh, 720px);
+      background: var(--surface); color: var(--ink); border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(29, 33, 38, 0.25);
       overflow-y: auto; overscroll-behavior: contain;
     }
-    dialog::backdrop { background: rgba(29, 33, 38, 0.4); }
+    dialog::backdrop { background: rgba(29, 33, 38, 0.28); backdrop-filter: blur(4px); }
     dialog[open] { animation: pop 0.24s var(--ease); }
-    @keyframes pop { from { opacity: 0; transform: translateY(16px); } }
-    .sheet { padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px); } }
+    .sheet { padding: 14px 22px calc(22px + env(safe-area-inset-bottom)); }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-right: -12px; }
-    .sheet-head .star { margin-right: 0; }
     .sheet-head div { display: flex; }
-    .tag { font-size: 14px; color: var(--muted); }
-    .tag em { font-style: normal; color: var(--coral); font-weight: 600; margin-left: 10px; white-space: nowrap; }
-    .close { width: 44px; height: 48px; display: grid; place-items: center; color: var(--muted); }
-    .sheet h3 { font-size: 20px; font-weight: 650; line-height: 1.4; text-wrap: balance; }
-    .org { color: var(--muted); font-size: 15px; margin-top: 2px; }
-    .steps { list-style: none; margin: 20px 0; }
-    .steps li { position: relative; padding: 0 0 16px 24px; }
+    .tag { display: flex; gap: 6px; font-size: 12px; }
+    .close { width: 44px; height: 44px; display: grid; place-items: center; color: var(--light); }
+    .sheet h3 { font-size: 18px; font-weight: 600; line-height: 1.45; margin-top: 4px; text-wrap: balance; }
+    .org { color: var(--light); font-size: 12px; margin-top: 3px; }
+    .steps { list-style: none; margin: 22px 0; }
+    .steps li { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 0 15px 23px; color: var(--sub); }
     .steps li:last-child { padding-bottom: 0; }
-    .steps li::before { content: ""; position: absolute; left: 1px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--past); }
-    .steps li::after { content: ""; position: absolute; left: 5.5px; top: 22px; bottom: -3px; width: 1px; background: var(--line); }
+    .steps li::before { content: ""; position: absolute; left: 1px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--past); }
+    .steps li::after { content: ""; position: absolute; left: 5.5px; top: 20px; bottom: 0; width: 1px; background: var(--line); }
     .steps li:last-child::after { display: none; }
+    .steps time { font-size: 12px; font-weight: 500; color: var(--light); flex: none; }
     .steps .key::before { background: var(--sage); box-shadow: 0 0 0 4px var(--sage-bg); }
-    .steps time { display: block; font-size: 14px; color: var(--muted); }
-    .steps .key time { color: var(--sage); font-weight: 600; }
-    .steps .key p { font-weight: 650; }
-    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); margin-bottom: 8px; }
-    .facts small { display: block; font-size: 13px; color: var(--muted); }
-    .go { display: grid; place-items: center; min-height: 50px; border-radius: 12px; background: var(--sage); color: #fff; font-weight: 600; text-decoration: none; }
+    .steps .key { color: var(--ink); }
+    .steps .key p { font-weight: 600; }
+    .steps .key time { color: var(--sage); }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; border-radius: 12px; background: #F7F6F1; border: 1px solid #ECE9DF; margin-bottom: 18px; font-size: 13px; font-weight: 500; }
+    .facts small { display: block; font-size: 12px; font-weight: 400; color: var(--light); margin-bottom: 2px; }
+    #d-prize { color: var(--sage); }
+    .go { display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; border-radius: 12px; background: var(--sage); color: #fff; font-weight: 500; text-decoration: none; transition: background-color 0.15s ease; }
 
     @media (hover: hover) {
-      .arrow:hover:not(:disabled), button.day:hover:not([aria-pressed="true"]), .months button:hover:not([aria-current]) { background: #ECEAE2; }
-      .filter-btn:hover, .opt:hover:not([aria-pressed="true"]) { border-color: var(--sage); }
+      .arrow:hover:not(:disabled), .filter-btn:hover, .opt:hover:not([aria-pressed="true"]) { border-color: #C8C3B6; color: var(--ink); }
+      button.day:hover:not([aria-pressed="true"]), .months button:hover:not([aria-current]) { background: var(--bg); }
       .btn-main:hover, .go:hover { background: var(--sage-deep); }
-      .open:hover .t { color: var(--sage); }
+      .item:hover { background: #F1EFE8; border-color: #E2DFD5; }
+      .item:hover .t, .item:hover .go-in { color: var(--sage); }
+      .undated .options button:hover { border-color: var(--sage); }
+      .tile:hover { transform: translateY(-2px); border-color: #D5D0C3; box-shadow: 0 8px 24px -12px rgba(29, 33, 38, 0.12); }
       .star:hover { color: var(--amber); }
-      .link:hover, .btn-quiet:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+      .btn-quiet:hover:not(:disabled) { color: var(--ink); }
+    }
+    @media (hover: none) {
+      .item:active, button.day:active:not([aria-pressed="true"]) { background: #F1EFE8; }
     }
 
     @media (max-width: 639px) {
       /* 手機：詳細內容從下面出來，按鈕在拇指區 */
-      dialog { margin: auto 0 0; max-width: none; border-radius: 20px 20px 0 0; }
+      dialog { margin: auto 0 0; max-width: none; border-width: 1px 0 0; border-radius: 20px 20px 0 0; }
     }
 
     @media (min-width: 640px) {
-      .page { padding: 20px 24px 64px; }
-      .panel { padding: 20px; }
-      .field { grid-template-columns: 72px 1fr; align-items: center; }
-      .field-name { font-size: 14px; }
-      .opt { min-height: 40px; }
+      .page { padding: 36px 24px 64px; }
+      .bar { margin-bottom: 20px; }
+      .month-nav h2, .list-title { font-size: 24px; }
+      .panel { padding: 20px; margin-bottom: 20px; }
+      .search input { font-size: 14px; }
+      .field { grid-template-columns: 56px 1fr; align-items: center; }
       .panel-foot { justify-content: flex-end; }
-      .btn-main { flex: none; min-width: 140px; }
-      .cal { padding: 16px 16px 14px; }
-      .month-nav h2, .list-title { font-size: 22px; }
+      .btn-main { flex: none; min-width: 124px; }
+      .btn-main, .btn-quiet { height: 38px; font-size: 13px; }
+      .cal { padding: 20px 20px 16px; }
+      .side { padding: 20px; }
+      .day { height: 64px; gap: 6px; }
+      .tiles { grid-template-columns: 1fr 1fr; }
     }
 
     @media (min-width: 900px) {
-      .cal-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
-      .day { height: 64px; font-size: 16px; gap: 5px; }
-      .day i { min-width: 30px; height: 28px; border-radius: 14px; }
-      .dot { width: 8px; height: 8px; }
-      .side { display: flex; flex-direction: column; height: var(--cal-h, auto); }
-      .side-list { overflow-y: auto; overscroll-behavior: contain; min-height: 0; margin-right: -14px; padding-right: 14px; }
-      .group .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-      .group .row.same { border-top-color: var(--line); }
+      .page { padding-left: 32px; padding-right: 32px; }
+      .cal-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; }
+      .side { display: flex; flex-direction: column; max-height: var(--cal-h, none); }
+      .side-list { overflow-y: auto; overscroll-behavior: contain; min-height: 0; margin-right: -12px; padding-right: 12px; scrollbar-width: thin; scrollbar-color: #DDD9CE transparent; }
+      .tiles { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .panel, dialog[open] { animation: none; }
-      button:active:not(:disabled) { transform: none; }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: reduce) {
+      .tile:hover { transform: none; }
     }
   </style>
 </head>
@@ -283,27 +331,27 @@
     <div class="bar">
       <div id="month-nav" class="month-nav">
         <button id="prev-month" class="arrow" type="button" aria-label="上個月">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
         <h2 id="month-title" aria-live="polite"></h2>
         <button id="next-month" class="arrow" type="button" aria-label="下個月">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
       <h2 id="list-title" class="list-title" hidden>所有賽事</h2>
       <button id="filter-btn" class="filter-btn" type="button" aria-expanded="false" aria-controls="filter-panel">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
         篩選
       </button>
     </div>
 
-    <section id="filter-panel" class="panel" aria-label="篩選" hidden>
+    <section id="filter-panel" class="card panel" aria-label="篩選" hidden>
       <div class="search">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
         <input id="search-input" name="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="搜尋" placeholder="搜尋名稱、主辦、獎金" />
       </div>
-      <div class="field"><div class="field-name">顯示</div><div id="opt-view" class="options"></div></div>
-      <div class="field"><div class="field-name">範圍</div><div id="opt-tab" class="options"></div></div>
+      <div class="field"><div class="field-name">顯示</div><div id="opt-view" class="seg"></div></div>
+      <div class="field"><div class="field-name">範圍</div><div id="opt-tab" class="seg"></div></div>
       <div class="field"><div class="field-name">類別</div><div id="opt-cat" class="options"></div></div>
       <div class="field"><div class="field-name">只看</div><div id="opt-only" class="options"></div></div>
       <div class="panel-foot">
@@ -323,11 +371,11 @@
           <nav id="months" class="seven months" aria-label="換月份"></nav>
         </section>
         <section class="card side" aria-live="polite">
-          <div class="side-head"><h3 id="side-title"></h3><button id="whole-month" class="link" type="button">看整個月</button></div>
+          <div class="side-head"><h3 id="side-title"></h3><div id="side-mode" class="seg small"></div></div>
           <div id="side-list" class="side-list"></div>
         </section>
       </div>
-      <section id="undated" class="card undated" hidden></section>
+      <section id="undated" class="undated" hidden></section>
     </div>
 
     <div id="list-view" hidden></div>
@@ -345,7 +393,7 @@
         <div>
           <button id="d-star" class="star" type="button"></button>
           <button id="d-close" class="close" type="button" aria-label="關閉">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </div>
@@ -356,7 +404,8 @@
         <div><small>誰可以參加</small><span id="d-elig"></span></div>
         <div><small>獎金／亮點</small><span id="d-prize"></span></div>
       </div>
-      <a id="d-link" class="go" target="_blank" rel="noopener noreferrer">前往官網</a>
+      <a id="d-link" class="go" target="_blank" rel="noopener noreferrer">前往官方網站
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </div>
   </dialog>
 
@@ -932,7 +981,7 @@
     }
 
     const DEFAULTS = { view: 'calendar', tab: 'eligible', cat: null, urgent: false, savedOnly: false, query: '' };
-    const state = { ...DEFAULTS, monthIdx: currentMonthIdx(), day: null, saved: loadSaved(), openId: null };
+    const state = { ...DEFAULTS, monthIdx: currentMonthIdx(), day: null, side: 'day', saved: loadSaved(), openId: null };
     const $ = id => document.getElementById(id);
 
     function esc(str) {
@@ -997,27 +1046,36 @@
       const on = state.saved.has(id);
       return `<button type="button" class="star" data-star="${id}" aria-pressed="${on}" aria-label="收藏 ${esc(ALL_MAP.get(id).title)}">${STAR}</button>`;
     }
-    function renderRow(item, prev) {
-      const d = item.deadline ? parseDate(item.deadline) : null;
-      const same = prev && prev.deadline === item.deadline;
-      const left = leftText(item);
-      // 左邊已經有日期，只有「紙本截」「1 月下旬截」這類多了資訊的才再寫一次
-      const note = d && /^\d\d\/\d\d 截止$/.test(item.dateText) ? '' : item.dateText;
+    // 月曆旁邊的一項
+    function renderItem(item) {
+      const d = parseDate(item.deadline);
+      const org = isExact(item) ? item.org : `${item.org}，${item.dateText}`;
       return `
-        <div class="row${d ? '' : ' no-date'}${same ? ' same' : ''}${d && daysLeft(item) < 0 ? ' past' : ''}">
-          ${d ? `<div class="when">${same && state.view === 'calendar' ? '' : `<b>${d.getDate()}</b><small>週${WEEK[d.getDay()]}</small>`}</div>` : ''}
-          <button type="button" class="open" data-open="${item.id}">
-            <span class="t">${dot(dotColor(item))}${esc(item.title)}</span>
-            <span class="m">
-              ${left ? `<span class="left${isSoon(item) ? ' soon' : ''}">${left}</span>` : ''}
-              ${note ? `<span>${esc(note)}</span>` : ''}
-              <span class="prize">${esc(item.prize)}</span>
-            </span>
-          </button>
-          ${starButton(item.id)}
-        </div>`;
+        <button type="button" class="item${daysLeft(item) < 0 ? ' past' : ''}" data-open="${item.id}">
+          ${dot(dotColor(item))}
+          ${state.side === 'month' ? `<span class="date">${d.getMonth() + 1}/${String(d.getDate()).padStart(2, '0')}</span>` : ''}
+          <span class="body">
+            <span class="t">${state.saved.has(item.id) ? '<span class="saved" aria-label="已收藏">★</span>' : ''}${esc(item.title)}</span>
+            <span class="m"><span>${esc(org)}</span><span class="prize">${esc(item.prize)}</span></span>
+          </span>
+          <span class="go-in" aria-hidden="true">›</span>
+        </button>`;
     }
-    const renderRows = list => list.map((it, i) => renderRow(it, list[i - 1])).join('');
+    // 清單檢視的一張卡
+    function renderTile(item) {
+      const left = leftText(item);
+      const soon = isSoon(item);
+      return `
+        <article class="card tile${item.deadline && daysLeft(item) < 0 ? ' past' : ''}">
+          <div class="tile-top">
+            <span class="pill${soon ? ' soon' : item.reason ? ' plain' : ''}">${esc(item.dateText)}</span>
+            ${left ? `<span${soon ? ' class="soon-text"' : ''}>${left}</span>` : ''}
+          </div>
+          <button type="button" class="tile-main" data-open="${item.id}"><b>${esc(item.title)}</b><span>${esc(item.org)}</span></button>
+          <div class="tile-foot"><span>${esc(item.elig)}</span><span class="prize">${esc(item.prize)}</span></div>
+          ${starButton(item.id)}
+        </article>`;
+    }
 
     function renderCalendar(items) {
       const m = MONTHS[state.monthIdx];
@@ -1027,7 +1085,9 @@
         const d = parseDate(it.deadline).getDate();
         byDay.set(d, [...(byDay.get(d) || []), it]);
       });
-      if (!byDay.has(state.day)) state.day = null;
+      // 預設停在最近的一個截止日（list 已經把過期的排後面）
+      if (!byDay.has(state.day)) state.day = list.length ? parseDate(list[0].deadline).getDate() : null;
+      const isDay = state.side === 'day' && state.day !== null;
 
       $('month-title').textContent = m.full;
       $('prev-month').disabled = state.monthIdx === 0;
@@ -1041,35 +1101,36 @@
         const isToday = +new Date(m.year, m.month, n) === +TODAY;
         const cls = `day${isToday ? ' today' : ''}`;
         cells += day
-          ? `<button type="button" class="${cls}" data-day="${n}" aria-pressed="${state.day === n}" aria-label="${m.month + 1} 月 ${n} 日，${day.length} 項"><i>${n}</i><span class="dots">${day.slice(0, 4).map(it => dot(dotColor(it))).join('')}${day.length > 4 ? '+' : ''}</span></button>`
+          ? `<button type="button" class="${cls}" data-day="${n}" aria-pressed="${isDay && state.day === n}" aria-label="${m.month + 1} 月 ${n} 日，${day.length} 項"><i>${n}</i><span class="dots">${day.slice(0, 4).map(it => dot(dotColor(it))).join('')}${day.length > 4 ? '+' : ''}</span></button>`
           : `<div class="${cls}"${isToday ? ' aria-label="今天"' : ''}><i>${n}</i><span class="dots"></span></div>`;
       }
       $('cal-grid').innerHTML = cells;
 
       const legend = state.tab === 'eligible'
-        ? [['var(--coral)', '14 天內截止'], ['var(--sage)', '台灣'], ['var(--slate)', '國際、數據']]
+        ? [['var(--coral)', '14 天內'], ['var(--sage)', '台灣'], ['var(--slate)', '國際、數據']]
         : [['var(--amber)', '企業新創'], ['var(--gray)', '校園限定']];
       if (list.some(it => dotColor(it) === 'var(--past)')) legend.push(['var(--past)', '已過、已截稿']);
       $('legend').innerHTML = legend.map(([c, t]) => `<span>${dot(c)}${t}</span>`).join('');
 
       $('months').innerHTML = MONTHS.map((x, i) => {
         const n = inMonth(items, x).length;
-        return `<button type="button" data-month="${i}"${i === state.monthIdx ? ' aria-current="true"' : ''}>${x.label}<small>${n ? `${n} 項` : '–'}</small></button>`;
+        return `<button type="button" data-month="${i}"${i === state.monthIdx ? ' aria-current="true"' : ''}${n ? '' : ' class="zero"'} aria-label="${x.full}，${n} 項">${x.label}<small>${n || '–'}</small></button>`;
       }).join('');
 
-      const shown = state.day ? byDay.get(state.day) : list;
-      $('side-title').innerHTML = state.day
-        ? `${m.month + 1} 月 ${state.day} 日<span>${shown.length} 項</span>`
-        : `${m.month + 1} 月的競賽與計畫<span>${shown.length} 項</span>`;
-      $('whole-month').hidden = !state.day;
-      $('side-list').innerHTML = shown.length ? renderRows(shown) : '<p class="none">這個月沒有，換個月份看看</p>';
+      const shown = isDay ? byDay.get(state.day) : list;
+      const counted = isDay && shown.find(it => leftText(it));
+      $('side-title').innerHTML = (isDay ? `${m.month + 1} 月 ${state.day} 日` : `${m.month + 1} 月`) +
+        (counted ? `<span${isSoon(counted) ? ' class="soon"' : ''}>${leftText(counted)}</span>` : '') + `<span>${shown.length} 項</span>`;
+      $('side-mode').innerHTML = [['day', '當日'], ['month', '本月']].map(([k, t]) =>
+        `<button type="button" data-side="${k}" aria-pressed="${state.side === k}">${t}</button>`).join('');
+      $('side-list').innerHTML = shown.length ? shown.map(renderItem).join('') : '<p class="none">這個月沒有，換個月份看看</p>';
 
       const undated = items.filter(it => !it.deadline);
       $('undated').hidden = undated.length === 0;
-      $('undated').innerHTML = `<h3>沒有固定截止日<span>${undated.length} 項</span></h3><div class="options">${undated.map(it =>
-        `<button type="button" class="opt" data-open="${it.id}">${esc(it.title)} <span>${esc(it.dateText)}</span></button>`).join('')}</div>`;
+      $('undated').innerHTML = `<div class="rule"><h3>沒有固定截止日</h3><span>${undated.length}</span></div><div class="options">${undated.map(it =>
+        `<button type="button" data-open="${it.id}">${esc(it.title)}<span>${esc(it.dateText)}</span></button>`).join('')}</div>`;
 
-      // 電腦版：右邊清單跟月曆一樣高
+      // 電腦版：右邊清單最高跟月曆一樣
       $('cal').parentElement.style.setProperty('--cal-h', `${$('cal').offsetHeight}px`);
     }
 
@@ -1077,15 +1138,16 @@
       const groups = MONTHS.map(m => [m.full, inMonth(items, m)]);
       groups.push(['沒有固定截止日', items.filter(it => !it.deadline)]);
       $('list-view').innerHTML = groups.filter(g => g[1].length).map(([name, list]) =>
-        `<section class="card group"><h3>${name}<span>${list.length} 項</span></h3><div class="rows">${renderRows(list)}</div></section>`).join('');
+        `<section class="group"><div class="rule"><h3>${name}</h3><span>${list.length}</span></div><div class="tiles">${list.map(renderTile).join('')}</div></section>`).join('');
     }
 
     function renderFilters(count) {
       const tab = TABS[state.tab];
       const opt = (attr, on, label, n) =>
         `<button type="button" class="opt" ${attr} aria-pressed="${on}">${label}${n === undefined ? '' : ` <span>${n}</span>`}</button>`;
-      $('opt-view').innerHTML = opt('data-set="view:calendar"', state.view === 'calendar', '月曆') + opt('data-set="view:list"', state.view === 'list', '清單');
-      $('opt-tab').innerHTML = Object.entries(TABS).map(([k, t]) => opt(`data-set="tab:${k}"`, state.tab === k, t.label, t.items.length)).join('');
+      const seg = (attr, on, label) => `<button type="button" ${attr} aria-pressed="${on}">${label}</button>`;
+      $('opt-view').innerHTML = seg('data-set="view:calendar"', state.view === 'calendar', '月曆') + seg('data-set="view:list"', state.view === 'list', '清單');
+      $('opt-tab').innerHTML = Object.entries(TABS).map(([k, t]) => seg(`data-set="tab:${k}"`, state.tab === k, `${t.label}<span>${t.items.length}</span>`)).join('');
       $('opt-cat').innerHTML = opt('data-set="cat:"', !state.cat, '全部') + tab.cats.map(c =>
         opt(`data-set="cat:${c}"`, state.cat === c, c, tab.items.filter(it => it[tab.key] === c).length)).join('');
       $('opt-only').innerHTML = opt('data-set="urgent"', state.urgent, '30 天內截止') + opt('data-set="savedOnly"', state.savedOnly, '我的收藏', state.saved.size);
@@ -1158,7 +1220,7 @@
     function renderDetail() {
       const item = ALL_MAP.get(state.openId);
       const left = leftText(item);
-      $('d-tag').innerHTML = esc(item.cat || item.reason) + (left ? `<em${isSoon(item) ? '' : ' style="color:inherit"'}>${left}</em>` : '');
+      $('d-tag').innerHTML = `<span class="pill${item.reason ? ' plain' : ''}">${esc(item.cat || item.reason)}</span>` + (left ? `<span class="pill ${isSoon(item) ? 'soon' : 'plain'}">${left}</span>` : '');
       $('d-title').textContent = item.title;
       $('d-org').textContent = item.org;
       $('d-elig').textContent = item.elig;
@@ -1169,7 +1231,7 @@
       $('d-star').setAttribute('aria-label', '收藏');
       const steps = item.schedule || [{ date: item.dateText, label: '詳細時程看官網', highlight: true }];
       $('d-steps').innerHTML = steps.map(s =>
-        `<li${s.highlight ? ' class="key"' : ''}><time>${esc(s.date)}</time><p>${esc(s.label)}</p></li>`).join('');
+        `<li${s.highlight ? ' class="key"' : ''}><p>${esc(s.label)}</p><time>${esc(s.date)}</time></li>`).join('');
     }
 
     $('prev-month').addEventListener('click', () => goMonth(state.monthIdx - 1));
@@ -1178,7 +1240,13 @@
     $('apply').addEventListener('click', () => { togglePanel(false); $('filter-btn').focus({ preventScroll: true }); scrollTo({ top: 0 }); });
     $('reset').addEventListener('click', resetFilters);
     $('empty-reset').addEventListener('click', resetFilters);
-    $('whole-month').addEventListener('click', () => { state.day = null; render(); });
+    $('side-mode').addEventListener('click', e => {
+      const btn = e.target.closest('[data-side]');
+      if (!btn) return;
+      state.side = btn.dataset.side;
+      render();
+      document.querySelector(`[data-side="${state.side}"]`).focus({ preventScroll: true });
+    });
     $('search-input').addEventListener('input', e => { state.query = e.target.value; filtersChanged(); });
     $('search-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) $('apply').click(); });
 
@@ -1207,7 +1275,8 @@
       const day = e.target.closest('[data-day]');
       if (day) {
         const n = Number(day.dataset.day);
-        state.day = state.day === n ? null : n;
+        state.day = n;
+        state.side = 'day';
         render();
         document.querySelector(`[data-day="${n}"]`)?.focus({ preventScroll: true });
         return;
