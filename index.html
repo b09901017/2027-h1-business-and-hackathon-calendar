@@ -2,323 +2,367 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>2026–2027 競賽與計畫月曆</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <meta name="description" content="台灣與國際的商業競賽、黑客松、新創補助和線上開發賽。點日期，就看得到截止日、獎金和官網。" />
+  <meta name="theme-color" content="#F6F5F0" />
+  <link rel="canonical" href="https://b09901017.github.io/2027-h1-business-and-hackathon-calendar/" />
+
+  <!-- 分享網址時的預覽（LINE、Facebook、Slack、Discord…） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:url" content="https://b09901017.github.io/2027-h1-business-and-hackathon-calendar/" />
+  <meta property="og:title" content="2026–2027 競賽與計畫月曆" />
+  <meta property="og:description" content="台灣與國際的商業競賽、黑客松、新創補助和線上開發賽。點日期，就看得到截止日、獎金和官網。" />
+  <meta property="og:image" content="https://b09901017.github.io/2027-h1-business-and-hackathon-calendar/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="競賽與計畫月曆：有截止日的日期標著圓點" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23266050'/%3E%3Crect x='7' y='8' width='18' height='17' rx='3' fill='%23fff'/%3E%3Crect x='7' y='12' width='18' height='1.6' fill='%23266050'/%3E%3Ccircle cx='16' cy='19' r='3' fill='%23BE4F2E'/%3E%3C/svg%3E" />
+
   <style>
     :root {
       --bg: #F6F5F0;
       --surface: #FFFFFF;
-      --border: #E8E5DC;
+      --tint: #F6F5F0;
+      --line: #E5E2D9;
       --ink: #1D2126;
-      --muted: #6C717A;
+      --muted: #646972;
+      --faint: #A3A7AF;
       --sage: #266050;
+      --sage-deep: #1E4F41;
       --sage-bg: #E8F3EF;
-      --coral: #BE4F2E;
+      --coral: #B4472A;
       --coral-bg: #FDECE6;
       --slate: #395B82;
-      --slate-bg: #EBF2FA;
-      --amber: #96641A;
-      --amber-bg: #FBF2E1;
+      --amber: #C48A2B;
+      --gray: #7A808A;
+      --past: #C9C5B9;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
+    *, *::before, *::after { box-sizing: border-box; }
     html {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+      text-autospace: normal;
+      -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
+    body { margin: 0; }
+    h1, h2, h3, p, ol { margin: 0; padding: 0; font: inherit; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+    .nowrap { white-space: nowrap; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 16px 48px;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: #D5D0C3;
-      box-shadow: 0 8px 24px -12px rgba(29, 33, 38, 0.12);
+
+    /* 最上面一排：月份＋篩選 */
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 8px; }
+    .month-nav { display: flex; align-items: center; gap: 2px; margin-left: -10px; }
+    .month-nav h2, .list-title { font-size: 20px; font-weight: 650; white-space: nowrap; }
+    .month-nav h2 { min-width: 7.4em; text-align: center; }
+    .arrow { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); }
+    .arrow:disabled { color: var(--past); cursor: default; }
+    .arrow svg, .filter-btn svg, .search svg { display: block; }
+
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 44px; padding: 0 16px;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface); font-size: 15px; font-weight: 600; white-space: nowrap;
     }
-    .dot-day {
-      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    .filter-btn[aria-expanded="true"] { border-color: var(--sage); color: var(--sage); }
+
+    /* 篩選面板 */
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+      animation: open 0.22s var(--ease);
     }
-    .dot-day:hover {
-      background-color: #F6F5F0;
+    @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+    .search { position: relative; }
+    .search svg { position: absolute; left: 14px; top: 50%; margin-top: -9px; color: var(--muted); pointer-events: none; }
+    .search input {
+      width: 100%; height: 48px; padding: 0 14px 0 42px;
+      font-size: 16px; background: var(--tint); border: 1px solid transparent; border-radius: 12px;
+      -webkit-appearance: none; appearance: none;
     }
-    .dot-day.is-selected {
-      background-color: #EEF5F2;
+    .search input::placeholder { color: var(--muted); opacity: 1; }
+    .search input:focus { outline: none; border-color: var(--sage); background: var(--surface); }
+    .field { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 16px; }
+    .field-name { font-size: 13px; color: var(--muted); }
+    .options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt {
+      min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface);
+      font-size: 15px; white-space: nowrap;
     }
-    .pill-btn {
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-      white-space: nowrap;
+    .opt span { color: var(--muted); font-size: 13px; margin-left: 3px; }
+    .opt[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: #fff; font-weight: 600; }
+    .opt[aria-pressed="true"] span { color: #D5E6E0; }
+    .panel-foot { display: flex; gap: 8px; margin-top: 20px; }
+    .btn-main, .btn-quiet { min-height: 48px; border-radius: 12px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+    .btn-main { flex: 1; background: var(--sage); color: #fff; padding: 0 20px; }
+    .btn-quiet { color: var(--muted); padding: 0 16px; }
+    .btn-quiet:disabled { color: var(--faint); cursor: default; }
+
+    /* 正在用的條件：收起面板後還看得到，點一下拿掉 */
+    .active { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .active button {
+      min-height: 36px; padding: 0 12px; border-radius: 10px; max-width: 100%;
+      background: var(--sage-bg); color: var(--sage); font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
     }
-    .star-btn {
-      transition: transform 0.14s ease, color 0.14s ease;
+    .active button b { font-weight: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* 月曆 */
+    .cal-layout { display: grid; gap: 12px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+    .cal { padding: 10px 8px 12px; touch-action: pan-y; }
+    .seven { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .week { text-align: center; font-size: 13px; color: var(--muted); padding-bottom: 6px; }
+    .day {
+      height: 50px; border-radius: 12px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px; width: 100%;
+      font-size: 15px; color: var(--faint);
     }
-    .star-btn:hover {
-      transform: scale(1.12);
+    button.day { background: var(--tint); color: var(--ink); font-weight: 650; }
+    .day i { font-style: normal; display: grid; place-items: center; min-width: 26px; height: 24px; border-radius: 12px; }
+    .day.today i { box-shadow: inset 0 0 0 1.5px var(--sage); color: var(--sage); font-weight: 650; }
+    .day[aria-pressed="true"] { background: var(--sage); color: #fff; }
+    .day[aria-pressed="true"] i { box-shadow: none; color: #fff; }
+    .day[aria-pressed="true"] .dot { box-shadow: 0 0 0 1.5px #fff; }
+    .dots { display: flex; align-items: center; gap: 4px; height: 8px; font-size: 11px; line-height: 1; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--c); display: inline-block; }
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 10px 0 12px; font-size: 13px; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .months { border-top: 1px solid var(--line); padding-top: 10px; }
+    .months button {
+      height: 48px; border-radius: 12px; font-size: 14px; white-space: nowrap;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .months small { font-size: 12px; color: var(--muted); }
+    .months [aria-current] { background: var(--sage-bg); color: var(--sage); font-weight: 650; }
+    .months [aria-current] small { color: inherit; }
+
+    /* 賽事清單（月曆旁邊、清單檢視共用） */
+    .side { padding: 14px 14px 6px; }
+    .side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; padding-bottom: 6px; }
+    .side-head h3, .group h3 { font-size: 16px; font-weight: 650; }
+    .side-head h3 span, .group h3 span { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; white-space: nowrap; }
+    .link { color: var(--sage); font-size: 14px; font-weight: 600; min-height: 44px; margin: -6px 0; padding: 0 4px; white-space: nowrap; }
+    .row { display: grid; grid-template-columns: 42px minmax(0, 1fr) 44px; align-items: start; border-top: 1px solid var(--line); }
+    .row.no-date { grid-template-columns: minmax(0, 1fr) 44px; }
+    .row.same { border-top-color: transparent; }
+    .when { padding-top: 11px; line-height: 1.2; }
+    .when b { display: block; font-size: 19px; font-weight: 650; }
+    .when small { font-size: 12px; color: var(--muted); }
+    .open { text-align: left; padding: 11px 6px 12px 0; min-width: 0; width: 100%; border-radius: 8px; }
+    .open:active:not(:disabled) { transform: none; opacity: 0.6; }
+    .t { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+    .t .dot { margin-right: 7px; vertical-align: 2px; }
+    .m { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 2px; font-size: 14px; color: var(--muted); }
+    .m .prize { color: var(--sage); font-weight: 600; }
+    .m .left { white-space: nowrap; }
+    .m .soon { color: var(--coral); font-weight: 600; }
+    .row.past .t { color: var(--muted); font-weight: 400; }
+    .star { width: 44px; height: 48px; margin-right: -12px; justify-self: end; display: grid; place-items: center; color: var(--faint); }
+    .star[aria-pressed="true"] { color: var(--amber); }
+    .star svg { fill: none; }
+    .star[aria-pressed="true"] svg { fill: currentColor; }
+    .none { padding: 28px 0 34px; text-align: center; color: var(--muted); font-size: 15px; }
+
+    .undated { margin-top: 12px; padding: 14px; }
+    .undated h3 { font-size: 16px; font-weight: 650; margin-bottom: 10px; }
+    .undated h3 span { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+    .undated .options button { text-align: left; white-space: normal; padding: 9px 14px; line-height: 1.4; }
+
+    .group { padding: 14px 14px 6px; margin-bottom: 12px; }
+    .group h3 { padding-bottom: 10px; }
+    .empty { text-align: center; padding: 56px 16px; color: var(--muted); }
+    .empty .btn-main { flex: none; margin-top: 14px; }
+
+    /* 單項時間軸 */
+    dialog {
+      border: 0; padding: 0; width: 100%; max-width: 460px; max-height: min(88dvh, 720px);
+      background: var(--surface); color: var(--ink); border-radius: 20px;
+      overflow-y: auto; overscroll-behavior: contain;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    dialog::backdrop { background: rgba(29, 33, 38, 0.4); }
+    dialog[open] { animation: pop 0.24s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px); } }
+    .sheet { padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-right: -12px; }
+    .sheet-head .star { margin-right: 0; }
+    .sheet-head div { display: flex; }
+    .tag { font-size: 14px; color: var(--muted); }
+    .tag em { font-style: normal; color: var(--coral); font-weight: 600; margin-left: 10px; white-space: nowrap; }
+    .close { width: 44px; height: 48px; display: grid; place-items: center; color: var(--muted); }
+    .sheet h3 { font-size: 20px; font-weight: 650; line-height: 1.4; text-wrap: balance; }
+    .org { color: var(--muted); font-size: 15px; margin-top: 2px; }
+    .steps { list-style: none; margin: 20px 0; }
+    .steps li { position: relative; padding: 0 0 16px 24px; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li::before { content: ""; position: absolute; left: 1px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--past); }
+    .steps li::after { content: ""; position: absolute; left: 5.5px; top: 22px; bottom: -3px; width: 1px; background: var(--line); }
+    .steps li:last-child::after { display: none; }
+    .steps .key::before { background: var(--sage); box-shadow: 0 0 0 4px var(--sage-bg); }
+    .steps time { display: block; font-size: 14px; color: var(--muted); }
+    .steps .key time { color: var(--sage); font-weight: 600; }
+    .steps .key p { font-weight: 650; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); margin-bottom: 8px; }
+    .facts small { display: block; font-size: 13px; color: var(--muted); }
+    .go { display: grid; place-items: center; min-height: 50px; border-radius: 12px; background: var(--sage); color: #fff; font-weight: 600; text-decoration: none; }
+
+    @media (hover: hover) {
+      .arrow:hover:not(:disabled), button.day:hover:not([aria-pressed="true"]), .months button:hover:not([aria-current]) { background: #ECEAE2; }
+      .filter-btn:hover, .opt:hover:not([aria-pressed="true"]) { border-color: var(--sage); }
+      .btn-main:hover, .go:hover { background: var(--sage-deep); }
+      .open:hover .t { color: var(--sage); }
+      .star:hover { color: var(--amber); }
+      .link:hover, .btn-quiet:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
     }
-    .modal-backdrop {
-      background: rgba(29, 33, 38, 0.28);
-      backdrop-filter: blur(4px);
+
+    @media (max-width: 639px) {
+      /* 手機：詳細內容從下面出來，按鈕在拇指區 */
+      dialog { margin: auto 0 0; max-width: none; border-radius: 20px 20px 0 0; }
+    }
+
+    @media (min-width: 640px) {
+      .page { padding: 20px 24px 64px; }
+      .panel { padding: 20px; }
+      .field { grid-template-columns: 72px 1fr; align-items: center; }
+      .field-name { font-size: 14px; }
+      .opt { min-height: 40px; }
+      .panel-foot { justify-content: flex-end; }
+      .btn-main { flex: none; min-width: 140px; }
+      .cal { padding: 16px 16px 14px; }
+      .month-nav h2, .list-title { font-size: 22px; }
+    }
+
+    @media (min-width: 900px) {
+      .cal-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
+      .day { height: 64px; font-size: 16px; gap: 5px; }
+      .day i { min-width: 30px; height: 28px; border-radius: 14px; }
+      .dot { width: 8px; height: 8px; }
+      .side { display: flex; flex-direction: column; height: var(--cal-h, auto); }
+      .side-list { overflow-y: auto; overscroll-behavior: contain; min-height: 0; margin-right: -14px; padding-right: 14px; }
+      .group .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+      .group .row.same { border-top-color: var(--line); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .panel, dialog[open] { animation: none; }
+      button:active:not(:disabled) { transform: none; }
     }
   </style>
 </head>
-<body class="min-h-screen pb-16">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-9">
-    <!-- Minimal Header -->
-    <header class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <div class="flex items-center gap-3">
-        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1D2126]">
-          2026–2027 競賽與計畫
-        </h1>
-      </div>
+<body>
+  <main class="page">
+    <h1 class="sr-only">2026–2027 競賽與計畫月曆</h1>
 
-      <!-- View Switcher + Share Mode + Saved -->
-      <div class="flex items-center gap-2">
-        <div class="inline-flex p-0.5 rounded-xl bg-[#ECEAE2] border border-[#E4E1D6]" role="group" aria-label="檢視模式">
-          <button
-            id="view-calendar"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-[#1D2126] shadow-sm transition"
-          >月曆</button>
-          <button
-            id="view-list"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-medium text-[#6C717A] hover:text-[#1D2126] transition"
-          >清單</button>
-        </div>
-
-        <button
-          id="toggle-saved"
-          type="button"
-          class="pill-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs bg-white border border-[#E5E2D9] text-[#5B6068] hover:border-[#C8C3B6]"
-          title="收藏清單"
-        >
-          <span id="saved-star-icon" class="text-amber-500 text-sm leading-none">☆</span>
-          <span id="saved-count" class="tabular-nums font-medium">0</span>
+    <div class="bar">
+      <div id="month-nav" class="month-nav">
+        <button id="prev-month" class="arrow" type="button" aria-label="上個月">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-
-        <button
-          id="toggle-share"
-          type="button"
-          class="pill-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs bg-white border border-[#E5E2D9] text-[#5B6068] hover:border-[#C8C3B6]"
-          title="隱藏「其他」分頁，方便直接分享精選清單"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/>
-          </svg>
-          <span id="share-label">精簡分享</span>
+        <h2 id="month-title" aria-live="polite"></h2>
+        <button id="next-month" class="arrow" type="button" aria-label="下個月">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-    </header>
-
-    <!-- Primary Tabs + Search -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-      <div id="main-tabs-wrap" class="inline-flex p-1 rounded-xl bg-[#ECEAE2] border border-[#E4E1D6] w-full sm:w-auto" role="tablist">
-        <button
-          id="tab-eligible"
-          type="button"
-          role="tab"
-          aria-selected="true"
-          class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-[#1D2126] shadow-sm transition"
-        >
-          <span>精選</span>
-          <span id="count-eligible" class="text-xs px-1.5 py-0.5 rounded-md bg-[#E8F3EF] text-[#266050] font-semibold tabular-nums">0</span>
-        </button>
-        <button
-          id="tab-other"
-          type="button"
-          role="tab"
-          aria-selected="false"
-          class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-[#6C717A] hover:text-[#1D2126] transition"
-        >
-          <span>其他</span>
-          <span id="count-other" class="text-xs px-1.5 py-0.5 rounded-md bg-[#E2DFD5] text-[#5B6068] font-semibold tabular-nums">0</span>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2 w-full sm:w-auto">
-        <div class="relative flex-1 sm:w-56">
-          <svg class="w-3.5 h-3.5 text-[#8B909A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
-          </svg>
-          <input
-            id="search-input"
-            type="text"
-            placeholder="搜尋名稱、主辦、獎金..."
-            class="w-full pl-8 pr-7 py-1.5 text-sm bg-white border border-[#E5E2D9] rounded-xl text-[#1D2126] placeholder-[#9A9FA8] focus:outline-none focus:border-[#266050] transition"
-          />
-          <button
-            id="clear-search"
-            type="button"
-            aria-label="清除搜尋"
-            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[#9A9FA8] hover:text-[#1D2126] text-xs px-1"
-          >✕</button>
-        </div>
-        <button
-          id="toggle-urgent"
-          type="button"
-          class="pill-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-[#E5E2D9] text-[#6C717A] hover:border-[#BE4F2E]/40"
-        >
-          <span class="w-1.5 h-1.5 rounded-full bg-[#BE4F2E]"></span>
-          <span>30 天內</span>
-        </button>
-      </div>
+      <h2 id="list-title" class="list-title" hidden>所有賽事</h2>
+      <button id="filter-btn" class="filter-btn" type="button" aria-expanded="false" aria-controls="filter-panel">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+        篩選
+      </button>
     </div>
 
-    <!-- Single-Line Sub-Filters -->
-    <div id="sub-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 mb-5"></div>
-
-    <!-- Calendar View Container -->
-    <section id="calendar-section" class="space-y-4">
-      <!-- Month Navigator Bar -->
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-2">
-          <button
-            id="prev-month"
-            type="button"
-            aria-label="上個月"
-            class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-[#E5E2D9] text-[#5B6068] hover:text-[#1D2126] hover:border-[#C8C3B6] transition"
-          >‹</button>
-          <h2 id="cal-month-title" class="text-base font-semibold text-[#1D2126] min-w-[104px] text-center tabular-nums">2026 年 12 月</h2>
-          <button
-            id="next-month"
-            type="button"
-            aria-label="下個月"
-            class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-[#E5E2D9] text-[#5B6068] hover:text-[#1D2126] hover:border-[#C8C3B6] transition"
-          >›</button>
-        </div>
-        <div id="month-pills" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5"></div>
+    <section id="filter-panel" class="panel" aria-label="篩選" hidden>
+      <div class="search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input id="search-input" name="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="搜尋" placeholder="搜尋名稱、主辦、獎金" />
       </div>
-
-      <!-- Full-Month Dot Calendar + Right Day/Month Panel -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Dot Calendar Card -->
-        <div class="lg:col-span-7 rounded-2xl border border-[#E8E5DC] bg-white p-3 sm:p-5 shadow-[0_2px_12px_-6px_rgba(29,33,38,0.06)]">
-          <div class="grid grid-cols-7 text-center text-[11px] font-medium text-[#8B909A] pb-2.5 mb-1 border-b border-[#F2EFE8]">
-            <div>日</div>
-            <div>一</div>
-            <div>二</div>
-            <div>三</div>
-            <div>四</div>
-            <div>五</div>
-            <div>六</div>
-          </div>
-          <div id="cal-grid" class="grid grid-cols-7 gap-1"></div>
-          <div id="cal-legend" class="flex items-center justify-end gap-3.5 pt-3 mt-3 border-t border-[#F3F1EB] text-[11px] text-[#858A94]">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#BE4F2E]"></span>14天內</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#266050]"></span>台灣</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#395B82]"></span>國際／數據</span>
-          </div>
-        </div>
-
-        <!-- Side Panel: Selected Day or Full Month -->
-        <div class="lg:col-span-5 rounded-2xl border border-[#E8E5DC] bg-white p-4 sm:p-5 shadow-[0_2px_12px_-6px_rgba(29,33,38,0.06)]">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#F2EFE8]">
-            <div class="flex items-baseline gap-2">
-              <h3 id="side-panel-title" class="text-sm font-semibold text-[#1D2126] tabular-nums">12 月 18 日</h3>
-              <span id="side-panel-count" class="text-xs text-[#8B909A] tabular-nums">1 項</span>
-            </div>
-            <div class="inline-flex p-0.5 rounded-lg bg-[#F3F1EB] text-[11px]">
-              <button id="panel-mode-day" type="button" class="px-2.5 py-1 rounded-md font-medium bg-white text-[#1D2126] shadow-sm transition">當日</button>
-              <button id="panel-mode-month" type="button" class="px-2.5 py-1 rounded-md font-medium text-[#6C717A] hover:text-[#1D2126] transition">本月</button>
-            </div>
-          </div>
-          <div id="cal-side-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-0.5"></div>
-        </div>
+      <div class="field"><div class="field-name">顯示</div><div id="opt-view" class="options"></div></div>
+      <div class="field"><div class="field-name">範圍</div><div id="opt-tab" class="options"></div></div>
+      <div class="field"><div class="field-name">類別</div><div id="opt-cat" class="options"></div></div>
+      <div class="field"><div class="field-name">只看</div><div id="opt-only" class="options"></div></div>
+      <div class="panel-foot">
+        <button id="reset" class="btn-quiet" type="button">全部清除</button>
+        <button id="apply" class="btn-main" type="button"></button>
       </div>
-
-      <!-- Rolling / Ongoing / Undated Strip (Compact) -->
-      <div id="cal-extra-strip" class="hidden pt-1"></div>
     </section>
 
-    <!-- List View Container -->
-    <main id="content-area" class="hidden space-y-7"></main>
+    <div id="active" class="active" hidden></div>
 
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden text-center py-16">
-      <p class="text-sm text-[#6C717A] mb-3">沒有符合條件的項目</p>
-      <button
-        id="reset-filters"
-        type="button"
-        class="px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-[#DFDCD2] text-[#1D2126] hover:bg-[#F0EFEA]"
-      >重置篩選</button>
+    <div id="calendar-view">
+      <div class="cal-layout">
+        <section id="cal" class="card cal" aria-label="月曆">
+          <div class="seven week" aria-hidden="true"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+          <div id="cal-grid" class="seven"></div>
+          <div id="legend" class="legend"></div>
+          <nav id="months" class="seven months" aria-label="換月份"></nav>
+        </section>
+        <section class="card side" aria-live="polite">
+          <div class="side-head"><h3 id="side-title"></h3><button id="whole-month" class="link" type="button">看整個月</button></div>
+          <div id="side-list" class="side-list"></div>
+        </section>
+      </div>
+      <section id="undated" class="card undated" hidden></section>
     </div>
-  </div>
 
-  <!-- Single-Item Schedule Modal -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white border border-[#E5E2D9] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div id="modal-badges" class="flex items-center gap-1.5 flex-wrap"></div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button
-            id="modal-star"
-            type="button"
-            aria-label="收藏"
-            class="star-btn w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#F6F5F0] text-lg"
-          >☆</button>
-          <button
-            id="modal-close"
-            type="button"
-            aria-label="關閉"
-            class="w-8 h-8 flex items-center justify-center rounded-lg text-[#7D828C] hover:text-[#1D2126] hover:bg-[#F6F5F0] text-sm"
-          >✕</button>
+    <div id="list-view" hidden></div>
+
+    <div id="empty" class="empty" hidden>
+      <p>沒有符合的賽事</p>
+      <button id="empty-reset" class="btn-main" type="button">清除篩選</button>
+    </div>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span id="d-tag" class="tag"></span>
+        <div>
+          <button id="d-star" class="star" type="button"></button>
+          <button id="d-close" class="close" type="button" aria-label="關閉">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
         </div>
       </div>
-
-      <h3 id="modal-title" class="text-lg font-semibold text-[#1D2126] leading-snug"></h3>
-      <p id="modal-org" class="text-xs text-[#7D828C] mt-1 mb-5"></p>
-
-      <!-- Vertical Schedule Timeline -->
-      <div id="modal-timeline" class="space-y-3 mb-5 pl-1"></div>
-
-      <!-- Compact Eligibility & Prize Row -->
-      <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-[#F7F6F1] border border-[#ECE9DF] mb-5 text-xs">
-        <div>
-          <div class="text-[11px] text-[#858A94] mb-0.5">對象</div>
-          <div id="modal-elig" class="font-medium text-[#1D2126]"></div>
-        </div>
-        <div>
-          <div class="text-[11px] text-[#858A94] mb-0.5">亮點／獎金</div>
-          <div id="modal-prize" class="font-medium text-[#266050]"></div>
-        </div>
+      <h3 id="d-title"></h3>
+      <p id="d-org" class="org"></p>
+      <ol id="d-steps" class="steps"></ol>
+      <div class="facts">
+        <div><small>誰可以參加</small><span id="d-elig"></span></div>
+        <div><small>獎金／亮點</small><span id="d-prize"></span></div>
       </div>
-
-      <a
-        id="modal-link"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-sm font-medium bg-[#266050] text-white hover:bg-[#1E4F41] transition"
-      >
-        <span>前往官方網站</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/>
-        </svg>
-      </a>
+      <a id="d-link" class="go" target="_blank" rel="noopener noreferrer">前往官網</a>
     </div>
-  </div>
-
-  <!-- Subtle Toast -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1D2126] text-white text-xs font-medium shadow-lg"></div>
+  </dialog>
 
   <script>
     const NOW = new Date();
-    const REF_DATE = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()); // 今天（開啟頁面當天）
+    const TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()); // 開啟頁面當天
     const MONTHS = [
       { year: 2026, month: 11, label: '12 月', full: '2026 年 12 月' },
       { year: 2027, month: 0,  label: '1 月',  full: '2027 年 1 月' },
@@ -865,701 +909,335 @@
     ];
 
     const ALL_MAP = new Map([...ELIGIBLE_ITEMS, ...OTHER_ITEMS].map(it => [it.id, it]));
-    const ELIGIBLE_CATS = ['全部', '商業提案', '黑客松與 AI', '創業職涯', '國際線上', '數據競賽'];
-    const OTHER_REASONS = ['全部', '待公告', '企業新創', '校園限定', '已截稿'];
+    const TABS = {
+      eligible: { label: '精選', items: ELIGIBLE_ITEMS, key: 'cat', cats: ['商業提案', '黑客松與 AI', '創業職涯', '國際線上', '數據競賽'] },
+      other: { label: '其他', items: OTHER_ITEMS, key: 'reason', cats: ['待公告', '企業新創', '校園限定', '已截稿'] }
+    };
+    const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+    const STAR = '<svg width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>';
 
     const STORAGE_KEY = 'comp_2027_saved_v2';
     function loadSaved() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? new Set(JSON.parse(raw)) : new Set();
-      } catch (e) {
-        return new Set();
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []); } catch (e) { return new Set(); }
+    }
+    function persistSaved() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.saved])); } catch (e) {}
+    }
+
+    // 一打開就是這個月；超出收錄範圍就停在最近的一個月
+    function currentMonthIdx() {
+      const i = MONTHS.findIndex(m => m.year === TODAY.getFullYear() && m.month === TODAY.getMonth());
+      if (i >= 0) return i;
+      return TODAY < new Date(MONTHS[0].year, MONTHS[0].month, 1) ? 0 : MONTHS.length - 1;
+    }
+
+    const DEFAULTS = { view: 'calendar', tab: 'eligible', cat: null, urgent: false, savedOnly: false, query: '' };
+    const state = { ...DEFAULTS, monthIdx: currentMonthIdx(), day: null, saved: loadSaved(), openId: null };
+    const $ = id => document.getElementById(id);
+
+    function esc(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function daysLeft(item) {
+      return item.deadline ? Math.round((parseDate(item.deadline) - TODAY) / 86400000) : null;
+    }
+    // 「1 月下旬截」這種沒有確定日期的，不倒數
+    function isExact(item) {
+      return /\d\/\d/.test(item.dateText) && item.reason !== '已截稿';
+    }
+    function leftText(item) {
+      const d = daysLeft(item);
+      if (d === null || !isExact(item) || d > 45) return '';
+      if (d < 0) return '已過';
+      return d === 0 ? '就是今天' : `剩 ${d} 天`;
+    }
+    function isSoon(item) {
+      const d = daysLeft(item);
+      return d !== null && d >= 0 && d <= 14 && item.reason !== '已截稿';
+    }
+
+    function dotColor(item) {
+      if (item.deadline && daysLeft(item) < 0) return 'var(--past)';
+      if (item.reason) {
+        return { '待公告': 'var(--slate)', '企業新創': 'var(--amber)', '校園限定': 'var(--gray)', '已截稿': 'var(--past)' }[item.reason];
       }
+      if (isSoon(item)) return 'var(--coral)';
+      return item.cat === '國際線上' || item.cat === '數據競賽' ? 'var(--slate)' : 'var(--sage)';
     }
-    function persistSaved(set) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
-      } catch (e) {}
-    }
+    const dot = color => `<span class="dot" style="--c:${color}"></span>`;
 
-    const state = {
-      viewMode: 'calendar', // 'calendar' | 'list'
-      mainTab: 'eligible',  // 'eligible' | 'other'
-      subFilter: '全部',
-      monthIdx: 0,          // 0 = 2026/12
-      selectedDay: null,    // day number in current month
-      panelMode: 'day',     // 'day' | 'month'
-      urgentOnly: false,
-      savedOnly: false,
-      shareMode: false,     // hides 「其他」 tab for clean sharing
-      query: '',
-      savedIds: loadSaved(),
-      modalItemId: null
-    };
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
-    }
-
-    function getDaysLeft(dateStr) {
-      if (!dateStr) return null;
-      const parts = dateStr.split('-').map(Number);
-      const target = new Date(parts[0], parts[1] - 1, parts[2]);
-      return Math.round((target - REF_DATE) / 86400000);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function reasonBadgeStyle(reason) {
-      switch (reason) {
-        case '待公告': return 'bg-[#EBF2FA] text-[#395B82]';
-        case '企業新創': return 'bg-[#FBF2E1] text-[#96641A]';
-        case '校園限定': return 'bg-[#F0EFEA] text-[#5C616B]';
-        default: return 'bg-[#F3F2EE] text-[#8E929B]';
-      }
-    }
-
-    function dotColor(item, isEligible) {
-      if (!isEligible) {
-        if (item.reason === '待公告') return 'bg-[#395B82]';
-        if (item.reason === '企業新創') return 'bg-[#C48A2B]';
-        if (item.reason === '校園限定') return 'bg-[#7A808A]';
-        return 'bg-[#B9BDC5]';
-      }
-      const d = getDaysLeft(item.deadline);
-      if (d !== null && d >= 0 && d <= 14) return 'bg-[#BE4F2E]';
-      if (item.cat === '國際線上' || item.cat === '數據競賽') return 'bg-[#395B82]';
-      return 'bg-[#266050]';
-    }
-
-    function filterItems(items, isEligible) {
+    function filtered() {
+      const tab = TABS[state.tab];
       const q = state.query.trim().toLowerCase();
-      return items.filter(item => {
-        if (state.savedOnly && !state.savedIds.has(item.id)) return false;
-        if (state.subFilter !== '全部') {
-          const field = isEligible ? item.cat : item.reason;
-          if (field !== state.subFilter) return false;
+      return tab.items.filter(it => {
+        if (state.savedOnly && !state.saved.has(it.id)) return false;
+        if (state.cat && it[tab.key] !== state.cat) return false;
+        if (state.urgent) {
+          const d = daysLeft(it);
+          if (d === null || d < 0 || d > 30 || it.reason === '已截稿') return false;
         }
-        if (isEligible && state.urgentOnly) {
-          const d = getDaysLeft(item.deadline);
-          if (d === null || d < 0 || d > 30) return false;
-        }
-        if (q) {
-          const hay = `${item.title} ${item.org} ${item.elig} ${item.prize} ${item.dateText} ${item.cat || item.reason}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+        return !q || `${it.title} ${it.org} ${it.elig} ${it.prize} ${it.dateText} ${it[tab.key]}`.toLowerCase().includes(q);
       });
     }
-
-    function renderSubFilters() {
-      const container = document.getElementById('sub-filters');
-      const isEligible = state.mainTab === 'eligible';
-      const list = isEligible ? ELIGIBLE_CATS : OTHER_REASONS;
-      const source = isEligible ? ELIGIBLE_ITEMS : OTHER_ITEMS;
-      const key = isEligible ? 'cat' : 'reason';
-
-      container.innerHTML = list.map(label => {
-        const active = state.subFilter === label;
-        const count = label === '全部'
-          ? source.length
-          : source.filter(item => item[key] === label).length;
-        const cls = active
-          ? 'bg-[#1D2126] text-white border-[#1D2126]'
-          : 'bg-white text-[#5B6068] border-[#E5E2D9] hover:border-[#C8C3B6]';
-        return `<button type="button" data-filter="${escapeHtml(label)}" class="pill-btn px-3 py-1 rounded-full text-xs font-medium border ${cls}">
-          ${escapeHtml(label)} <span class="ml-0.5 opacity-65 tabular-nums">${count}</span>
-        </button>`;
-      }).join('');
-
-      const urgentBtn = document.getElementById('toggle-urgent');
-      if (isEligible) {
-        urgentBtn.classList.remove('hidden');
-        urgentBtn.className = state.urgentOnly
-          ? 'pill-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[#FDECE6] border border-[#BE4F2E]/40 text-[#BE4F2E]'
-          : 'pill-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-[#E5E2D9] text-[#6C717A] hover:border-[#BE4F2E]/40';
-      } else {
-        urgentBtn.classList.add('hidden');
-      }
-    }
-
-    function renderCalendar(filtered, isEligible) {
-      const mInfo = MONTHS[state.monthIdx];
-      document.getElementById('cal-month-title').textContent = mInfo.full;
-      document.getElementById('prev-month').disabled = state.monthIdx === 0;
-      document.getElementById('next-month').disabled = state.monthIdx === MONTHS.length - 1;
-      document.getElementById('prev-month').classList.toggle('opacity-35', state.monthIdx === 0);
-      document.getElementById('next-month').classList.toggle('opacity-35', state.monthIdx === MONTHS.length - 1);
-
-      // Legend adapts to tab
-      const legend = document.getElementById('cal-legend');
-      legend.innerHTML = isEligible
-        ? `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#BE4F2E]"></span>14天內</span>
-           <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#266050]"></span>台灣</span>
-           <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#395B82]"></span>國際／數據</span>`
-        : `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#C48A2B]"></span>企業新創</span>
-           <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#7A808A]"></span>校園限定</span>
-           <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#B9BDC5]"></span>已截稿</span>`;
-
-      // Month quick-jump pills with counts
-      const monthPills = document.getElementById('month-pills');
-      monthPills.innerHTML = MONTHS.map((m, idx) => {
-        const cnt = filtered.filter(it => {
+    function inMonth(items, m) {
+      return items
+        .filter(it => {
           if (!it.deadline) return false;
-          const [y, mo] = it.deadline.split('-').map(Number);
-          return y === m.year && (mo - 1) === m.month;
-        }).length;
-        const active = idx === state.monthIdx;
-        const cls = active
-          ? 'bg-[#266050] text-white border-[#266050]'
-          : 'bg-white text-[#5B6068] border-[#E5E2D9] hover:border-[#C8C3B6]';
-        return `<button type="button" data-month="${idx}" class="pill-btn px-2.5 py-1 rounded-lg text-xs font-medium border ${cls}">
-          ${m.label}${cnt > 0 ? `<span class="ml-1 ${active ? 'opacity-85' : 'text-[#266050]'} tabular-nums">${cnt}</span>` : ''}
-        </button>`;
-      }).join('');
-
-      // Group filtered items by day in selected month
-      const byDay = new Map();
-      filtered.forEach(it => {
-        if (!it.deadline) return;
-        const [y, mo, da] = it.deadline.split('-').map(Number);
-        if (y === mInfo.year && (mo - 1) === mInfo.month) {
-          if (!byDay.has(da)) byDay.set(da, []);
-          byDay.get(da).push(it);
-        }
-      });
-
-      const sortedDays = [...byDay.keys()].sort((a, b) => a - b);
-      if (state.selectedDay === null || !byDay.has(state.selectedDay)) {
-        state.selectedDay = sortedDays.length > 0 ? sortedDays[0] : null;
-      }
-
-      // Render 7-column Dot Calendar Grid
-      const firstDow = new Date(mInfo.year, mInfo.month, 1).getDay();
-      const daysInMonth = new Date(mInfo.year, mInfo.month + 1, 0).getDate();
-      const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
-
-      let cellsHtml = '';
-      for (let i = 0; i < totalCells; i++) {
-        const dayNum = i - firstDow + 1;
-        if (dayNum < 1 || dayNum > daysInMonth) {
-          cellsHtml += `<div class="h-14 sm:h-16"></div>`;
-          continue;
-        }
-        const isToday = mInfo.year === REF_DATE.getFullYear() && mInfo.month === REF_DATE.getMonth() && dayNum === REF_DATE.getDate();
-        const list = byDay.get(dayNum) || [];
-        const hasEvents = list.length > 0;
-        const isSelected = state.panelMode === 'day' && state.selectedDay === dayNum;
-
-        let numCls = hasEvents ? 'text-[#1D2126] font-semibold' : 'text-[#B2B6BE] font-normal';
-        if (isSelected) {
-          numCls = 'bg-[#266050] text-white font-semibold';
-        } else if (isToday) {
-          numCls = 'ring-1 ring-[#266050] text-[#266050] font-semibold';
-        }
-
-        const visibleDots = list.slice(0, 4).map(it =>
-          `<span class="w-1.5 h-1.5 rounded-full ${dotColor(it, isEligible)}"></span>`
-        ).join('');
-        const moreDot = list.length > 4
-          ? `<span class="text-[9px] leading-none text-[#7D828C] font-semibold">+</span>`
-          : '';
-
-        cellsHtml += `
-          <button
-            type="button"
-            data-day="${dayNum}"
-            class="dot-day h-14 sm:h-16 rounded-xl flex flex-col items-center justify-center gap-1.5 ${isSelected ? 'is-selected' : ''} ${hasEvents ? 'cursor-pointer' : 'cursor-default'}"
-          >
-            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs tabular-nums ${numCls}">${dayNum}</span>
-            <span class="h-2 flex items-center justify-center gap-1">${visibleDots}${moreDot}</span>
-          </button>`;
-      }
-      document.getElementById('cal-grid').innerHTML = cellsHtml;
-
-      // Render Side Panel (Selected Day or Full Month)
-      const dayBtn = document.getElementById('panel-mode-day');
-      const monthBtn = document.getElementById('panel-mode-month');
-      const isDayMode = state.panelMode === 'day';
-      dayBtn.className = isDayMode
-        ? 'px-2.5 py-1 rounded-md font-medium bg-white text-[#1D2126] shadow-sm transition'
-        : 'px-2.5 py-1 rounded-md font-medium text-[#6C717A] hover:text-[#1D2126] transition';
-      monthBtn.className = !isDayMode
-        ? 'px-2.5 py-1 rounded-md font-medium bg-white text-[#1D2126] shadow-sm transition'
-        : 'px-2.5 py-1 rounded-md font-medium text-[#6C717A] hover:text-[#1D2126] transition';
-
-      const sideList = document.getElementById('cal-side-list');
-      const panelTitle = document.getElementById('side-panel-title');
-      const panelCount = document.getElementById('side-panel-count');
-
-      let displayPairs = [];
-      if (isDayMode) {
-        if (state.selectedDay !== null) {
-          panelTitle.textContent = `${mInfo.month + 1} 月 ${state.selectedDay} 日`;
-          displayPairs = (byDay.get(state.selectedDay) || []).map(it => ({ day: state.selectedDay, item: it }));
-        } else {
-          panelTitle.textContent = `${mInfo.month + 1} 月`;
-        }
-      } else {
-        panelTitle.textContent = `${mInfo.full} 全部`;
-        sortedDays.forEach(d => {
-          (byDay.get(d) || []).forEach(it => displayPairs.push({ day: d, item: it }));
-        });
-      }
-
-      panelCount.textContent = `${displayPairs.length} 項`;
-
-      if (displayPairs.length === 0) {
-        sideList.innerHTML = `<div class="text-center py-12 text-xs text-[#9A9FA8]">點選有圓點的日期查看排程</div>`;
-      } else {
-        sideList.innerHTML = displayPairs.map(({ day, item }) => {
-          const saved = state.savedIds.has(item.id);
-          const dateBadge = !isDayMode
-            ? `<span class="text-[11px] font-medium text-[#858A94] tabular-nums w-10 shrink-0">${mInfo.month + 1}/${String(day).padStart(2, '0')}</span>`
-            : '';
-          return `
-            <button
-              type="button"
-              data-open="${escapeHtml(item.id)}"
-              class="w-full text-left p-3 rounded-xl bg-[#FAF9F5] hover:bg-[#F1EFE8] border border-transparent hover:border-[#E2DFD5] transition flex items-center gap-2.5 group"
-            >
-              <span class="w-2 h-2 rounded-full shrink-0 ${dotColor(item, isEligible)}"></span>
-              ${dateBadge}
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-medium text-[#1D2126] group-hover:text-[#266050] truncate transition">
-                  ${saved ? '<span class="text-amber-500 mr-1">★</span>' : ''}${escapeHtml(item.title)}
-                </div>
-                <div class="flex items-center justify-between gap-2 mt-0.5 text-xs">
-                  <span class="text-[#858A94] truncate">${escapeHtml(item.org)}</span>
-                  <span class="text-[#266050] font-medium shrink-0">${escapeHtml(item.prize)}</span>
-                </div>
-              </div>
-              <span class="text-xs text-[#B5B9C2] group-hover:text-[#266050] shrink-0">›</span>
-            </button>`;
-        }).join('');
-      }
-
-      // Extra strip for ongoing / undated items
-      const undated = filtered.filter(it => !it.deadline);
-      const extraStrip = document.getElementById('cal-extra-strip');
-      if (undated.length > 0) {
-        extraStrip.classList.remove('hidden');
-        extraStrip.innerHTML = `
-          <div class="flex items-center gap-3 mb-2.5">
-            <span class="text-xs font-semibold text-[#7D828C]">常態／待公告</span>
-            <div class="h-px flex-1 bg-[#E6E3DA]"></div>
-            <span class="text-xs text-[#9A9FA8] tabular-nums">${undated.length}</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            ${undated.map(it => `
-              <button type="button" data-open="${escapeHtml(it.id)}" class="pill-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#E5E2D9] hover:border-[#266050]/50 text-xs text-[#1D2126]">
-                <span class="font-medium">${escapeHtml(it.title)}</span>
-                <span class="text-[#8B909A]">${escapeHtml(it.dateText)}</span>
-              </button>
-            `).join('')}
-          </div>`;
-      } else {
-        extraStrip.classList.add('hidden');
-        extraStrip.innerHTML = '';
-      }
+          const d = parseDate(it.deadline);
+          return d.getFullYear() === m.year && d.getMonth() === m.month;
+        })
+        .sort((a, b) => (daysLeft(a) < 0) - (daysLeft(b) < 0) || a.deadline.localeCompare(b.deadline)); // 已過的排後面
     }
 
-    function renderCard(item, isEligible) {
-      const saved = state.savedIds.has(item.id);
-      const daysLeft = isEligible ? getDaysLeft(item.deadline) : null;
-      const isUrgent = daysLeft !== null && daysLeft >= 0 && daysLeft <= 14;
-
-      let datePill = '';
-      if (isEligible) {
-        const pillCls = isUrgent ? 'bg-[#FDECE6] text-[#BE4F2E]' : 'bg-[#E8F3EF] text-[#266050]';
-        const countdown = (daysLeft !== null && daysLeft >= 0 && daysLeft <= 45)
-          ? `<span class="text-[11px] font-medium ${isUrgent ? 'text-[#BE4F2E]' : 'text-[#7C828C]'} tabular-nums">剩 ${daysLeft} 天</span>`
-          : '';
-        datePill = `
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold tabular-nums ${pillCls}">${escapeHtml(item.dateText)}</span>
-            ${countdown}
-          </div>`;
-      } else {
-        datePill = `
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium ${reasonBadgeStyle(item.reason)}">${escapeHtml(item.reason)}</span>
-            <span class="text-xs text-[#6C717A] tabular-nums">${escapeHtml(item.dateText)}</span>
-          </div>`;
-      }
-
-      const rightTag = isEligible
-        ? `<span class="text-[11px] text-[#858A94] bg-[#F4F3EE] px-2 py-0.5 rounded-md">${escapeHtml(item.cat)}</span>`
-        : '';
-
-      const subDate = isEligible && item.eventDate
-        ? `<span class="text-[11px] text-[#8B909A]">${escapeHtml(item.eventDate)}</span>`
-        : '';
-
+    function starButton(id) {
+      const on = state.saved.has(id);
+      return `<button type="button" class="star" data-star="${id}" aria-pressed="${on}" aria-label="收藏 ${esc(ALL_MAP.get(id).title)}">${STAR}</button>`;
+    }
+    function renderRow(item, prev) {
+      const d = item.deadline ? parseDate(item.deadline) : null;
+      const same = prev && prev.deadline === item.deadline;
+      const left = leftText(item);
+      // 左邊已經有日期，只有「紙本截」「1 月下旬截」這類多了資訊的才再寫一次
+      const note = d && /^\d\d\/\d\d 截止$/.test(item.dateText) ? '' : item.dateText;
       return `
-        <article data-open="${escapeHtml(item.id)}" class="card cursor-pointer rounded-2xl p-4 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              ${datePill}
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${rightTag}
-                <button
-                  type="button"
-                  data-star="${escapeHtml(item.id)}"
-                  aria-label="收藏"
-                  class="star-btn w-6 h-6 flex items-center justify-center rounded-md text-sm ${saved ? 'text-amber-500' : 'text-[#C6C2B8] hover:text-amber-500'}"
-                >${saved ? '★' : '☆'}</button>
-              </div>
-            </div>
-
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="text-[15px] font-semibold leading-snug text-[#1D2126]">${escapeHtml(item.title)}</h3>
-              <a
-                href="${escapeHtml(item.url)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-stop="1"
-                aria-label="開啟官網"
-                class="p-1 -mr-1 text-[#A3A8B2] hover:text-[#266050] shrink-0 transition"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/>
-                </svg>
-              </a>
-            </div>
-
-            <div class="flex items-center gap-2 mt-1 text-xs text-[#7D828C]">
-              <span>${escapeHtml(item.org)}</span>
-              ${subDate ? `<span class="opacity-40">·</span>${subDate}` : ''}
-            </div>
-          </div>
-
-          <div class="pt-2.5 border-t border-[#F1EFE9] flex items-center justify-between gap-2 text-xs">
-            <span class="text-[#595E67] truncate">${escapeHtml(item.elig)}</span>
-            <span class="font-medium text-[#266050] shrink-0">${escapeHtml(item.prize)}</span>
-          </div>
-        </article>`;
+        <div class="row${d ? '' : ' no-date'}${same ? ' same' : ''}${d && daysLeft(item) < 0 ? ' past' : ''}">
+          ${d ? `<div class="when">${same && state.view === 'calendar' ? '' : `<b>${d.getDate()}</b><small>週${WEEK[d.getDay()]}</small>`}</div>` : ''}
+          <button type="button" class="open" data-open="${item.id}">
+            <span class="t">${dot(dotColor(item))}${esc(item.title)}</span>
+            <span class="m">
+              ${left ? `<span class="left${isSoon(item) ? ' soon' : ''}">${left}</span>` : ''}
+              ${note ? `<span>${esc(note)}</span>` : ''}
+              <span class="prize">${esc(item.prize)}</span>
+            </span>
+          </button>
+          ${starButton(item.id)}
+        </div>`;
     }
+    const renderRows = list => list.map((it, i) => renderRow(it, list[i - 1])).join('');
 
-    function openModal(id) {
-      const item = ALL_MAP.get(id);
-      if (!item) return;
-      state.modalItemId = id;
-      const isEligible = ELIGIBLE_ITEMS.some(x => x.id === id);
-      const saved = state.savedIds.has(id);
+    function renderCalendar(items) {
+      const m = MONTHS[state.monthIdx];
+      const list = inMonth(items, m);
+      const byDay = new Map();
+      list.forEach(it => {
+        const d = parseDate(it.deadline).getDate();
+        byDay.set(d, [...(byDay.get(d) || []), it]);
+      });
+      if (!byDay.has(state.day)) state.day = null;
 
-      const badges = [];
-      if (isEligible) {
-        badges.push(`<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-[#E8F3EF] text-[#266050]">${escapeHtml(item.cat)}</span>`);
-        const d = getDaysLeft(item.deadline);
-        if (d !== null && d >= 0 && d <= 45) {
-          const uCls = d <= 14 ? 'bg-[#FDECE6] text-[#BE4F2E]' : 'bg-[#F4F3EE] text-[#6C717A]';
-          badges.push(`<span class="px-2 py-0.5 rounded-md text-xs font-medium tabular-nums ${uCls}">剩 ${d} 天</span>`);
-        }
-      } else {
-        badges.push(`<span class="px-2 py-0.5 rounded-md text-xs font-medium ${reasonBadgeStyle(item.reason)}">${escapeHtml(item.reason)}</span>`);
+      $('month-title').textContent = m.full;
+      $('prev-month').disabled = state.monthIdx === 0;
+      $('next-month').disabled = state.monthIdx === MONTHS.length - 1;
+
+      const first = new Date(m.year, m.month, 1).getDay();
+      const total = new Date(m.year, m.month + 1, 0).getDate();
+      let cells = '<div></div>'.repeat(first);
+      for (let n = 1; n <= total; n++) {
+        const day = byDay.get(n);
+        const isToday = +new Date(m.year, m.month, n) === +TODAY;
+        const cls = `day${isToday ? ' today' : ''}`;
+        cells += day
+          ? `<button type="button" class="${cls}" data-day="${n}" aria-pressed="${state.day === n}" aria-label="${m.month + 1} 月 ${n} 日，${day.length} 項"><i>${n}</i><span class="dots">${day.slice(0, 4).map(it => dot(dotColor(it))).join('')}${day.length > 4 ? '+' : ''}</span></button>`
+          : `<div class="${cls}"${isToday ? ' aria-label="今天"' : ''}><i>${n}</i><span class="dots"></span></div>`;
       }
+      $('cal-grid').innerHTML = cells;
 
-      document.getElementById('modal-badges').innerHTML = badges.join('');
-      document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-org').textContent = item.org;
-      document.getElementById('modal-elig').textContent = item.elig;
-      document.getElementById('modal-prize').textContent = item.prize;
-      document.getElementById('modal-link').href = item.url;
+      const legend = state.tab === 'eligible'
+        ? [['var(--coral)', '14 天內截止'], ['var(--sage)', '台灣'], ['var(--slate)', '國際、數據']]
+        : [['var(--amber)', '企業新創'], ['var(--gray)', '校園限定']];
+      if (list.some(it => dotColor(it) === 'var(--past)')) legend.push(['var(--past)', '已過、已截稿']);
+      $('legend').innerHTML = legend.map(([c, t]) => `<span>${dot(c)}${t}</span>`).join('');
 
-      const starBtn = document.getElementById('modal-star');
-      starBtn.textContent = saved ? '★' : '☆';
-      starBtn.className = `star-btn w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#F6F5F0] text-lg ${saved ? 'text-amber-500' : 'text-[#C6C2B8]'}`;
-
-      const steps = item.schedule && item.schedule.length
-        ? item.schedule
-        : [{ date: item.dateText, label: '時程資訊（詳見官網）', highlight: true }];
-
-      document.getElementById('modal-timeline').innerHTML = steps.map((step, i) => {
-        const isLast = i === steps.length - 1;
-        const dotCls = step.highlight ? 'bg-[#266050] ring-4 ring-[#E8F3EF]' : 'bg-[#C9C5B9]';
-        return `
-          <div class="flex items-start gap-3 relative">
-            ${!isLast ? '<div class="absolute left-[4.5px] top-3.5 bottom-[-16px] w-px bg-[#E8E5DC]"></div>' : ''}
-            <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${dotCls}"></span>
-            <div class="flex-1 flex items-baseline justify-between gap-2 pb-1">
-              <span class="text-sm ${step.highlight ? 'font-semibold text-[#1D2126]' : 'text-[#595E67]'}">${escapeHtml(step.label)}</span>
-              <span class="text-xs font-medium ${step.highlight ? 'text-[#266050]' : 'text-[#858A94]'} tabular-nums shrink-0">${escapeHtml(step.date)}</span>
-            </div>
-          </div>`;
+      $('months').innerHTML = MONTHS.map((x, i) => {
+        const n = inMonth(items, x).length;
+        return `<button type="button" data-month="${i}"${i === state.monthIdx ? ' aria-current="true"' : ''}>${x.label}<small>${n ? `${n} 項` : '–'}</small></button>`;
       }).join('');
 
-      document.getElementById('detail-modal').classList.remove('hidden');
+      const shown = state.day ? byDay.get(state.day) : list;
+      $('side-title').innerHTML = state.day
+        ? `${m.month + 1} 月 ${state.day} 日<span>${shown.length} 項</span>`
+        : `${m.month + 1} 月的競賽與計畫<span>${shown.length} 項</span>`;
+      $('whole-month').hidden = !state.day;
+      $('side-list').innerHTML = shown.length ? renderRows(shown) : '<p class="none">這個月沒有，換個月份看看</p>';
+
+      const undated = items.filter(it => !it.deadline);
+      $('undated').hidden = undated.length === 0;
+      $('undated').innerHTML = `<h3>沒有固定截止日<span>${undated.length} 項</span></h3><div class="options">${undated.map(it =>
+        `<button type="button" class="opt" data-open="${it.id}">${esc(it.title)} <span>${esc(it.dateText)}</span></button>`).join('')}</div>`;
+
+      // 電腦版：右邊清單跟月曆一樣高
+      $('cal').parentElement.style.setProperty('--cal-h', `${$('cal').offsetHeight}px`);
     }
 
-    function closeModal() {
-      state.modalItemId = null;
-      document.getElementById('detail-modal').classList.add('hidden');
+    function renderList(items) {
+      const groups = MONTHS.map(m => [m.full, inMonth(items, m)]);
+      groups.push(['沒有固定截止日', items.filter(it => !it.deadline)]);
+      $('list-view').innerHTML = groups.filter(g => g[1].length).map(([name, list]) =>
+        `<section class="card group"><h3>${name}<span>${list.length} 項</span></h3><div class="rows">${renderRows(list)}</div></section>`).join('');
+    }
+
+    function renderFilters(count) {
+      const tab = TABS[state.tab];
+      const opt = (attr, on, label, n) =>
+        `<button type="button" class="opt" ${attr} aria-pressed="${on}">${label}${n === undefined ? '' : ` <span>${n}</span>`}</button>`;
+      $('opt-view').innerHTML = opt('data-set="view:calendar"', state.view === 'calendar', '月曆') + opt('data-set="view:list"', state.view === 'list', '清單');
+      $('opt-tab').innerHTML = Object.entries(TABS).map(([k, t]) => opt(`data-set="tab:${k}"`, state.tab === k, t.label, t.items.length)).join('');
+      $('opt-cat').innerHTML = opt('data-set="cat:"', !state.cat, '全部') + tab.cats.map(c =>
+        opt(`data-set="cat:${c}"`, state.cat === c, c, tab.items.filter(it => it[tab.key] === c).length)).join('');
+      $('opt-only').innerHTML = opt('data-set="urgent"', state.urgent, '30 天內截止') + opt('data-set="savedOnly"', state.savedOnly, '我的收藏', state.saved.size);
+
+      const active = [
+        state.view === 'list' && ['view', '清單'],
+        state.tab === 'other' && ['tab', '其他'],
+        state.cat && ['cat', state.cat],
+        state.urgent && ['urgent', '30 天內截止'],
+        state.savedOnly && ['savedOnly', '我的收藏'],
+        state.query.trim() && ['query', `「${state.query.trim()}」`]
+      ].filter(Boolean);
+      const isOpen = !$('filter-panel').hidden;
+      $('active').hidden = isOpen || active.length === 0;
+      $('active').innerHTML = active.map(([k, label]) =>
+        `<button type="button" data-clear="${k}" aria-label="拿掉 ${esc(label)}"><b>${esc(label)}</b><span aria-hidden="true">✕</span></button>`).join('');
+      $('reset').disabled = active.length === 0;
+      $('apply').textContent = `看 ${count} 項`;
     }
 
     function render() {
-      const isEligible = state.mainTab === 'eligible';
-      const isCal = state.viewMode === 'calendar';
-
-      // Share mode hides 「其他」 tab cleanly
-      document.getElementById('main-tabs-wrap').classList.toggle('hidden', state.shareMode);
-      const shareBtn = document.getElementById('toggle-share');
-      shareBtn.className = state.shareMode
-        ? 'pill-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs bg-[#E8F3EF] border border-[#266050]/30 text-[#266050] font-medium'
-        : 'pill-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs bg-white border border-[#E5E2D9] text-[#5B6068] hover:border-[#C8C3B6]';
-      document.getElementById('share-label').textContent = state.shareMode ? '顯示全部' : '精簡分享';
-
-      // View mode buttons
-      document.getElementById('view-calendar').className = isCal
-        ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-[#1D2126] shadow-sm transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-[#6C717A] hover:text-[#1D2126] transition';
-      document.getElementById('view-list').className = !isCal
-        ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-[#1D2126] shadow-sm transition'
-        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-[#6C717A] hover:text-[#1D2126] transition';
-
-      // Main tabs
-      const tabEligible = document.getElementById('tab-eligible');
-      const tabOther = document.getElementById('tab-other');
-      tabEligible.className = isEligible
-        ? 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-[#1D2126] shadow-sm transition'
-        : 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-[#6C717A] hover:text-[#1D2126] transition';
-      tabEligible.setAttribute('aria-selected', String(isEligible));
-      tabOther.className = !isEligible
-        ? 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-[#1D2126] shadow-sm transition'
-        : 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-sm font-medium text-[#6C717A] hover:text-[#1D2126] transition';
-      tabOther.setAttribute('aria-selected', String(!isEligible));
-
-      document.getElementById('count-eligible').textContent = ELIGIBLE_ITEMS.length;
-      document.getElementById('count-other').textContent = OTHER_ITEMS.length;
-      document.getElementById('saved-count').textContent = state.savedIds.size;
-
-      const savedBtn = document.getElementById('toggle-saved');
-      const starIcon = document.getElementById('saved-star-icon');
-      savedBtn.className = state.savedOnly
-        ? 'pill-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs bg-[#FBF2E1] border border-[#E5C98B] text-[#96641A]'
-        : 'pill-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs bg-white border border-[#E5E2D9] text-[#5B6068] hover:border-[#C8C3B6]';
-      starIcon.textContent = state.savedOnly ? '★' : '☆';
-
-      renderSubFilters();
-
-      const source = isEligible ? ELIGIBLE_ITEMS : OTHER_ITEMS;
-      const filtered = filterItems(source, isEligible);
-      const calSec = document.getElementById('calendar-section');
-      const listArea = document.getElementById('content-area');
-      const empty = document.getElementById('empty-state');
-
-      if (filtered.length === 0) {
-        calSec.classList.add('hidden');
-        listArea.classList.add('hidden');
-        empty.classList.remove('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-
-      if (isCal) {
-        calSec.classList.remove('hidden');
-        listArea.classList.add('hidden');
-        renderCalendar(filtered, isEligible);
-      } else {
-        calSec.classList.add('hidden');
-        listArea.classList.remove('hidden');
-        if (isEligible) {
-          const groups = [];
-          const map = new Map();
-          filtered.forEach(item => {
-            if (!map.has(item.group)) {
-              const arr = [];
-              map.set(item.group, arr);
-              groups.push([item.group, arr]);
-            }
-            map.get(item.group).push(item);
-          });
-          listArea.innerHTML = groups.map(([groupName, list]) => `
-            <section>
-              <div class="flex items-center gap-3 mb-3">
-                <h2 class="text-xs font-semibold tracking-wider text-[#6C717A]">${escapeHtml(groupName)}</h2>
-                <div class="h-px flex-1 bg-[#E6E3DA]"></div>
-                <span class="text-xs text-[#9A9FA8] tabular-nums">${list.length}</span>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                ${list.map(it => renderCard(it, true)).join('')}
-              </div>
-            </section>
-          `).join('');
-        } else {
-          listArea.innerHTML = `
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              ${filtered.map(it => renderCard(it, false)).join('')}
-            </div>`;
-        }
-      }
+      const items = filtered();
+      const isCal = state.view === 'calendar';
+      $('month-nav').hidden = !isCal;
+      $('list-title').hidden = isCal;
+      $('empty').hidden = items.length > 0;
+      $('calendar-view').hidden = !isCal || items.length === 0;
+      $('list-view').hidden = isCal || items.length === 0;
+      renderFilters(items.length);
+      if (items.length === 0) return;
+      if (isCal) renderCalendar(items); else renderList(items);
     }
 
-    // Event Listeners
-    document.getElementById('view-calendar').addEventListener('click', () => {
-      state.viewMode = 'calendar';
-      render();
-    });
-    document.getElementById('view-list').addEventListener('click', () => {
-      state.viewMode = 'list';
-      render();
-    });
-
-    document.getElementById('tab-eligible').addEventListener('click', () => {
-      if (state.mainTab !== 'eligible') {
-        state.mainTab = 'eligible';
-        state.subFilter = '全部';
-        render();
+    // 換了條件、這個月剛好沒有：跳到最近一個有的月份，不要讓人看到空月曆
+    function filtersChanged() {
+      const items = filtered();
+      const has = i => inMonth(items, MONTHS[i]).length > 0;
+      if (!has(state.monthIdx)) {
+        const all = MONTHS.map((_, i) => i).filter(has);
+        const next = all.find(i => i > state.monthIdx) ?? all[all.length - 1];
+        if (next !== undefined) state.monthIdx = next;
       }
-    });
-    document.getElementById('tab-other').addEventListener('click', () => {
-      if (state.mainTab !== 'other') {
-        state.mainTab = 'other';
-        state.subFilter = '全部';
-        render();
-      }
-    });
-
-    document.getElementById('toggle-share').addEventListener('click', () => {
-      state.shareMode = !state.shareMode;
-      if (state.shareMode) {
-        state.mainTab = 'eligible';
-        state.subFilter = '全部';
-        showToast('已隱藏「其他」分頁，可直接分享精選畫面');
-      } else {
-        showToast('已恢復顯示所有分頁');
-      }
+      state.day = null;
       render();
-    });
+    }
+    function resetFilters() {
+      Object.assign(state, DEFAULTS, { monthIdx: currentMonthIdx() });
+      $('search-input').value = '';
+      filtersChanged();
+    }
+    function togglePanel(open) {
+      $('filter-panel').hidden = !open;
+      $('filter-btn').setAttribute('aria-expanded', String(open));
+      render();
+      // 手機不自動跳鍵盤
+      if (open && matchMedia('(hover: hover)').matches) $('search-input').focus();
+    }
+    function goMonth(i) {
+      if (i < 0 || i >= MONTHS.length) return;
+      state.monthIdx = i;
+      state.day = null;
+      render();
+    }
+    function toggleStar(id) {
+      if (!state.saved.delete(id)) state.saved.add(id);
+      persistSaved();
+      render();
+    }
 
-    document.getElementById('sub-filters').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-filter]');
+    function renderDetail() {
+      const item = ALL_MAP.get(state.openId);
+      const left = leftText(item);
+      $('d-tag').innerHTML = esc(item.cat || item.reason) + (left ? `<em${isSoon(item) ? '' : ' style="color:inherit"'}>${left}</em>` : '');
+      $('d-title').textContent = item.title;
+      $('d-org').textContent = item.org;
+      $('d-elig').textContent = item.elig;
+      $('d-prize').textContent = item.prize;
+      $('d-link').href = item.url;
+      $('d-star').innerHTML = STAR;
+      $('d-star').setAttribute('aria-pressed', String(state.saved.has(item.id)));
+      $('d-star').setAttribute('aria-label', '收藏');
+      const steps = item.schedule || [{ date: item.dateText, label: '詳細時程看官網', highlight: true }];
+      $('d-steps').innerHTML = steps.map(s =>
+        `<li${s.highlight ? ' class="key"' : ''}><time>${esc(s.date)}</time><p>${esc(s.label)}</p></li>`).join('');
+    }
+
+    $('prev-month').addEventListener('click', () => goMonth(state.monthIdx - 1));
+    $('next-month').addEventListener('click', () => goMonth(state.monthIdx + 1));
+    $('filter-btn').addEventListener('click', () => togglePanel($('filter-panel').hidden));
+    $('apply').addEventListener('click', () => { togglePanel(false); $('filter-btn').focus({ preventScroll: true }); scrollTo({ top: 0 }); });
+    $('reset').addEventListener('click', resetFilters);
+    $('empty-reset').addEventListener('click', resetFilters);
+    $('whole-month').addEventListener('click', () => { state.day = null; render(); });
+    $('search-input').addEventListener('input', e => { state.query = e.target.value; filtersChanged(); });
+    $('search-input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) $('apply').click(); });
+
+    $('filter-panel').addEventListener('click', e => {
+      const btn = e.target.closest('[data-set]');
       if (!btn) return;
-      state.subFilter = btn.getAttribute('data-filter');
-      render();
+      const set = btn.dataset.set;
+      const [key, value] = set.split(':');
+      if (value === undefined) state[key] = !state[key];
+      else state[key] = value || null;
+      if (key === 'tab') state.cat = null;
+      filtersChanged();
+      document.querySelector(`[data-set="${set}"]`)?.focus({ preventScroll: true });
     });
-
-    document.getElementById('prev-month').addEventListener('click', () => {
-      if (state.monthIdx > 0) {
-        state.monthIdx--;
-        state.selectedDay = null;
-        render();
-      }
-    });
-    document.getElementById('next-month').addEventListener('click', () => {
-      if (state.monthIdx < MONTHS.length - 1) {
-        state.monthIdx++;
-        state.selectedDay = null;
-        render();
-      }
-    });
-    document.getElementById('month-pills').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-month]');
+    $('active').addEventListener('click', e => {
+      const btn = e.target.closest('[data-clear]');
       if (!btn) return;
-      state.monthIdx = Number(btn.getAttribute('data-month'));
-      state.selectedDay = null;
-      render();
-    });
-    document.getElementById('panel-mode-day').addEventListener('click', () => {
-      state.panelMode = 'day';
-      render();
-    });
-    document.getElementById('panel-mode-month').addEventListener('click', () => {
-      state.panelMode = 'month';
-      render();
+      const key = btn.dataset.clear;
+      state[key] = DEFAULTS[key];
+      if (key === 'tab') state.cat = null;
+      if (key === 'query') $('search-input').value = '';
+      filtersChanged();
     });
 
-    document.getElementById('toggle-urgent').addEventListener('click', () => {
-      state.urgentOnly = !state.urgentOnly;
-      render();
-    });
-
-    document.getElementById('toggle-saved').addEventListener('click', () => {
-      state.savedOnly = !state.savedOnly;
-      render();
-    });
-
-    const searchInput = document.getElementById('search-input');
-    const clearBtn = document.getElementById('clear-search');
-    searchInput.addEventListener('input', (e) => {
-      state.query = e.target.value;
-      clearBtn.classList.toggle('hidden', state.query.length === 0);
-      render();
-    });
-    clearBtn.addEventListener('click', () => {
-      state.query = '';
-      searchInput.value = '';
-      clearBtn.classList.add('hidden');
-      render();
-    });
-
-    document.getElementById('reset-filters').addEventListener('click', () => {
-      state.subFilter = '全部';
-      state.urgentOnly = false;
-      state.savedOnly = false;
-      state.query = '';
-      searchInput.value = '';
-      clearBtn.classList.add('hidden');
-      render();
-    });
-
-    // Click delegation for opening schedule modal or toggling star
-    document.getElementById('calendar-section').addEventListener('click', (e) => {
-      const dayBtn = e.target.closest('button[data-day]');
-      if (dayBtn) {
-        state.selectedDay = Number(dayBtn.getAttribute('data-day'));
-        state.panelMode = 'day';
+    document.querySelector('.page').addEventListener('click', e => {
+      const day = e.target.closest('[data-day]');
+      if (day) {
+        const n = Number(day.dataset.day);
+        state.day = state.day === n ? null : n;
         render();
+        document.querySelector(`[data-day="${n}"]`)?.focus({ preventScroll: true });
         return;
       }
-      const btn = e.target.closest('[data-open]');
-      if (btn) openModal(btn.getAttribute('data-open'));
-    });
-
-    document.getElementById('content-area').addEventListener('click', (e) => {
-      const star = e.target.closest('button[data-star]');
-      if (star) {
-        e.stopPropagation();
-        const id = star.getAttribute('data-star');
-        if (state.savedIds.has(id)) state.savedIds.delete(id);
-        else state.savedIds.add(id);
-        persistSaved(state.savedIds);
-        render();
-        return;
+      const month = e.target.closest('[data-month]');
+      if (month) return goMonth(Number(month.dataset.month));
+      const star = e.target.closest('[data-star]');
+      if (star) return toggleStar(star.dataset.star);
+      const open = e.target.closest('[data-open]');
+      if (open) {
+        state.openId = open.dataset.open;
+        renderDetail();
+        $('detail').showModal();
+        $('detail').scrollTop = 0;
       }
-      if (e.target.closest('[data-stop]')) return;
-      const card = e.target.closest('[data-open]');
-      if (card) openModal(card.getAttribute('data-open'));
     });
+    $('d-close').addEventListener('click', () => $('detail').close());
+    $('d-star').addEventListener('click', () => { toggleStar(state.openId); renderDetail(); });
+    $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('detail').close(); });
 
-    // Modal interactions
-    document.getElementById('modal-close').addEventListener('click', closeModal);
-    document.getElementById('detail-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'detail-modal') closeModal();
-    });
-    document.getElementById('modal-star').addEventListener('click', () => {
-      if (!state.modalItemId) return;
-      if (state.savedIds.has(state.modalItemId)) state.savedIds.delete(state.modalItemId);
-      else state.savedIds.add(state.modalItemId);
-      persistSaved(state.savedIds);
-      openModal(state.modalItemId);
-      render();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.modalItemId) closeModal();
-    });
+    // 手機：在月曆上左右滑換月份（箭頭和下面的月份列也能換）
+    let touch = null;
+    $('cal').addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+    $('cal').addEventListener('touchend', e => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.clientX;
+      const dy = e.changedTouches[0].clientY - touch.clientY;
+      touch = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goMonth(state.monthIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
 
     render();
   </script>
